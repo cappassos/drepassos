@@ -588,6 +588,153 @@
         html[data-tema="escuro"] .baixa-wrap, html[data-tema="escuro"] .toggle-fixo.toggle-baixa, html[data-tema="escuro"] .parc-card.parc-pago { background: rgba(40,167,69,0.10); border-color: rgba(40,167,69,0.35); }
         html[data-tema="escuro"] .modal-lanc-pro .form-group label, html[data-tema="escuro"] .lanc-parcelas-topo > span:first-child { color: #c3c8cf; }
 
+        /* ---------- Lançamento a Pagar / Receber — upgrade profissional ---------- */
+        .modal-content.modal-lancamento.modal-lanc-pro { max-width: 880px; border-radius: 14px; box-shadow: 0 24px 70px rgba(17,24,39,.28); }
+        .modal-lancamento.modal-lanc-pro .modal-header { border-radius: 14px 14px 0 0; padding: 14px 24px; }
+        .lanc-head-tit { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .lanc-head-ico { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.18); display: inline-flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+        .lanc-head-txt { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+        .lanc-head-txt b { font-size: 17px; font-weight: 700; letter-spacing: .1px; }
+        .lanc-head-txt small { font-size: 11.5px; font-weight: 500; opacity: .85; margin-top: 2px; }
+        .modal-lanc-pro .form-section { border-bottom: 1px solid #eef0f3; }
+        .modal-lanc-pro .form-section-title { color: #2b2f38; font-size: 11.5px; letter-spacing: .7px; gap: 8px; margin-bottom: 11px; }
+        .lanc-step { width: 20px; height: 20px; border-radius: 50%; background: var(--cor-primaria); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; letter-spacing: 0; flex-shrink: 0; }
+        .modal-lanc-pro.lanc-pag .lanc-step { background: #d9502f; }
+        .modal-lanc-pro .form-group input:focus, .modal-lanc-pro .form-group select:focus, .modal-lanc-pro .form-group textarea:focus { border-color: var(--cor-primaria); box-shadow: 0 0 0 3px rgba(255,122,66,.15); outline: none; }
+        .lanc-oculto { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; margin: 0 !important; }
+        .lanc-grid-auto { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+        /* seletor Único / Parcelado / Fixo */
+        .lanc-modo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .lanc-modo-op { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border: 1.5px solid #e3e6ea; border-radius: 10px; background: #fff; cursor: pointer; color: #4b5260; transition: border-color .15s, background .15s, box-shadow .15s; font-family: inherit; }
+        .lanc-modo-op:hover { border-color: #ffc4a6; background: #fffaf7; }
+        .lanc-modo-op svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+        .lanc-modo-op b { display: block; font-size: 13px; color: #2b2f38; }
+        .lanc-modo-op small { display: block; font-size: 11px; color: #8a9099; margin-top: 1px; }
+        .lanc-modo-op.ativo { border-color: var(--cor-primaria); background: #fff4ee; color: #d4561a; box-shadow: 0 0 0 3px rgba(255,122,66,.12); }
+        .lanc-modo-op.ativo svg { opacity: 1; }
+        .lanc-modo-op.ativo b { color: #c24a12; }
+
+        /* blocos (vigências / parcelas) */
+        .lanc-bloco { margin-top: 12px; border: 1px solid #e8eaee; border-radius: 12px; background: #fafbfc; padding: 12px; }
+        .lanc-bloco-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+        .lanc-bloco-tit { font-size: 13px; font-weight: 700; color: #2b2f38; display: inline-flex; align-items: center; gap: 6px; }
+        .lanc-badge { background: #ffe9dc; color: #c24a12; border-radius: 10px; font-size: 11px; font-weight: 800; padding: 1px 8px; }
+
+        /* vigências */
+        .vig-tab { background: #fff; border: 1px solid #e8eaee; border-radius: 9px; overflow: hidden; }
+        .vig-row { display: grid; grid-template-columns: 30px 82px 1.1fr 1.2fr 56px 1.1fr 32px; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #f0f1f4; font-size: 12.5px; }
+        .vig-row.vig-head { border-top: none; background: #f5f6f8; font-size: 10.5px; font-weight: 700; color: #8a9099; text-transform: uppercase; letter-spacing: .4px; padding: 6px 10px; }
+        .vig-row.vig-head > :nth-child(5) { text-align: center; }
+        .vig-row.vig-head > :nth-child(6), .parc-row.parc-head > :nth-child(4) { text-align: right; }
+        .vig-n { width: 22px; height: 22px; border-radius: 6px; background: #f1f2f4; color: #4b5260; font-weight: 800; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+        .vig-ini { font-weight: 600; color: #4b5260; white-space: nowrap; }
+        .vig-row input { width: 100%; min-width: 0; height: 32px; padding: 4px 8px; font-size: 12.5px; border: 1px solid #dfe2e6; border-radius: 7px; background: #fff; }
+        .vig-row .lanc-input-moeda input { padding-left: 28px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+        .vig-row .lanc-input-moeda span { left: 8px; font-size: 11px; }
+        .vig-row input:focus { border-color: var(--cor-primaria); box-shadow: 0 0 0 3px rgba(255,122,66,.15); outline: none; }
+        .vig-meses { text-align: center; font-weight: 700; color: #343a46; font-variant-numeric: tabular-nums; }
+        .vig-sub { text-align: right; font-weight: 700; color: #343a46; font-variant-numeric: tabular-nums; line-height: 1.15; }
+        .vig-sub small { display: block; font-size: 10.5px; font-weight: 700; }
+        .vig-sub small.up { color: #c0392b; }
+        .vig-sub small.down { color: #1e7e45; }
+        .lanc-rec .vig-sub small.up { color: #1e7e45; }
+        .lanc-rec .vig-sub small.down { color: #c0392b; }
+        .vig-del { width: 28px; height: 28px; border: 1px solid transparent; background: none; border-radius: 7px; color: #9aa0a8; font-size: 16px; cursor: pointer; line-height: 1; }
+        .vig-del:hover:not(:disabled) { background: #fdecea; color: #c0392b; border-color: #f5c6c0; }
+        .vig-del:disabled { opacity: .25; cursor: default; }
+        .vig-row.vig-erro { background: #fff6f5; }
+        .vig-row.vig-erro input[type="month"] { border-color: #e57373; }
+        .vig-acoes { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: #6b7280; }
+        .lanc-btn-add { border: 1.5px dashed var(--cor-primaria); background: #fff; color: #d4561a; font-weight: 700; font-size: 12.5px; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+        .lanc-btn-add:hover { background: #fff4ee; }
+        .vig-reaj { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+        .vig-reaj input { width: 64px; height: 28px; padding: 2px 6px; border: 1px solid #dfe2e6; border-radius: 6px; font-size: 12px; text-align: right; }
+        .vig-atalhos { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-weight: 600; }
+        .vig-atalhos button, .parc-ferr button { border: 1px solid #e3e5e9; background: #fff; color: #4b5260; font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; cursor: pointer; }
+        .vig-atalhos button:hover, .parc-ferr button:hover { border-color: var(--cor-primaria); color: #d4561a; }
+
+        /* parcelas em tabela */
+        .lanc-parcelas.lanc-bloco { margin-top: 12px; padding: 12px; }
+        .parc-ferr { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #4b5260; }
+        .parc-ferr-dia { display: inline-flex; align-items: center; gap: 5px; margin-right: auto; font-weight: 600; }
+        .parc-ferr-dia input { width: 52px; height: 28px; padding: 2px 6px; border: 1px solid #dfe2e6; border-radius: 6px; font-size: 12px; text-align: center; }
+        .parc-tab { background: #fff; border: 1px solid #e8eaee; border-radius: 9px; overflow: hidden; }
+        .parc-body { max-height: 290px; overflow-y: auto; }
+        .parc-row { display: grid; grid-template-columns: 56px 1.5fr 1.2fr 64px; align-items: center; gap: 8px; padding: 5px 10px; border-top: 1px solid #f0f1f4; font-size: 12.5px; }
+        .lanc-com-baixa .parc-row { grid-template-columns: 56px 1.5fr 1.2fr 64px 92px; }
+        .parc-row:first-child { border-top: none; }
+        .parc-row.parc-head { background: #f5f6f8; font-size: 10.5px; font-weight: 700; color: #8a9099; text-transform: uppercase; letter-spacing: .4px; padding: 6px 10px; border-bottom: 1px solid #eceef1; }
+        .parc-body .parc-row:nth-child(even) { background: #fcfcfd; }
+        .parc-body .parc-row:hover { background: #fff8f4; }
+        .parc-row.parc-pago, .parc-body .parc-row.parc-pago:nth-child(even) { background: #f1faf3; }
+        .parc-col-baixa { display: none; }
+        .lanc-com-baixa .parc-col-baixa { display: block; }
+        .parc-row .parc-num { font-size: 11px; font-weight: 800; color: #6b7280; background: #f1f2f4; border-radius: 6px; padding: 3px 6px; text-align: center; min-width: 0; }
+        .parc-data { display: flex; align-items: center; gap: 6px; min-width: 0; }
+        .parc-row input[type="date"], .parc-row input[type="number"] { width: 100%; min-width: 0; height: 30px; padding: 2px 6px; font-size: 12.5px; border: 1px solid #e3e5e9; border-radius: 6px; background: #fff; }
+        .parc-row input[type="number"] { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .parc-row input:focus { border-color: var(--cor-primaria); box-shadow: 0 0 0 3px rgba(255,122,66,.15); outline: none; }
+        .parc-row input.parc-manual { background: #fff8e6; border-color: #f3d27a; }
+        .parc-dow { font-style: normal; font-size: 10.5px; font-weight: 700; color: #9aa0a8; width: 26px; flex-shrink: 0; text-transform: lowercase; }
+        .parc-dow.fds { color: #d97706; }
+        .parc-extra { text-align: right; font-size: 11.5px; color: #6b7280; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .parc-extra .vig-tag { display: inline-block; background: #ffe9dc; color: #c24a12; border-radius: 5px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; }
+        .parc-row .parc-chk { display: none; align-items: center; gap: 5px; font-size: 11.5px; color: #1e7e45; font-weight: 600; cursor: pointer; grid-column: auto; padding: 0; }
+        .lanc-com-baixa .parc-row .parc-chk { display: flex; }
+        .parc-row .parc-chk input { width: 15px; height: 15px; accent-color: #28a745; }
+        .modal-lanc-pro .lanc-parc-total { border-top: none; margin-top: 10px; padding: 9px 12px; background: #fff; border: 1px solid #e8eaee; border-radius: 9px; }
+
+        /* "Já foi pago?" como chave liga/desliga */
+        .modal-lanc-pro .toggle-fixo { border-radius: 10px; margin-bottom: 10px; }
+        .modal-lanc-pro .toggle-fixo input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 38px; height: 22px; border-radius: 11px; background: #cfd4da; position: relative; flex-shrink: 0; transition: background .18s; margin: 0; order: 2; }
+        .modal-lanc-pro .toggle-fixo input[type="checkbox"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .18s; }
+        .modal-lanc-pro .toggle-fixo input[type="checkbox"]:checked { background: #28a745; }
+        .modal-lanc-pro .toggle-fixo input[type="checkbox"]:checked::after { left: 19px; }
+        .modal-lanc-pro .toggle-fixo input[type="checkbox"]:focus-visible { box-shadow: 0 0 0 3px rgba(40,167,69,.25); outline: none; }
+
+        /* rodapé com resumo */
+        .modal-lanc-pro .lanc-acoes { box-shadow: 0 -6px 16px rgba(17,24,39,.05); border-radius: 0 0 14px 14px; }
+        .lanc-acoes-resumo b { font-size: 15px; color: #2b2f38; font-variant-numeric: tabular-nums; margin-right: 4px; }
+        .lanc-acoes-resumo .res-ok { color: #1e7e45; }
+        .lanc-acoes-resumo .res-alerta { color: #c0392b; }
+
+        @media (max-width: 700px) {
+            .lanc-modo { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+            .lanc-modo-op { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 6px; }
+            .lanc-modo-op small { display: none; }
+            .lanc-head-txt small { display: none; }
+            .vig-row.vig-head { display: none; }
+            .vig-row { grid-template-columns: 26px 1fr 1fr 30px; grid-template-areas: "n ini mes del" "n fim fim fim" "n val sub sub"; row-gap: 6px; }
+            .vig-row > :nth-child(1) { grid-area: n; align-self: start; }
+            .vig-row > :nth-child(2) { grid-area: ini; }
+            .vig-row > :nth-child(3) { grid-area: fim; }
+            .vig-row > :nth-child(4) { grid-area: val; }
+            .vig-row > :nth-child(2)::before { content: 'Início: '; font-weight: 500; color: #8a9099; }
+            .vig-row > :nth-child(5) { grid-area: mes; text-align: right; font-weight: 600; color: #6b7280; }
+            .vig-row > :nth-child(5)::after { content: ' meses'; }
+            .vig-row > :nth-child(6) { grid-area: sub; align-self: center; }
+            .vig-row > :nth-child(7) { grid-area: del; }
+            .vig-atalhos { margin-left: 0; }
+            .parc-row, .lanc-com-baixa .parc-row { grid-template-columns: 44px 1fr 1fr; }
+            .parc-row .parc-extra, .parc-row.parc-head > :nth-child(4) { display: none; }
+            .lanc-com-baixa .parc-row .parc-chk { grid-column: 2 / -1; }
+            .parc-row.parc-head .parc-col-baixa { display: none; }
+            .parc-dow { display: none; }
+        }
+        html[data-tema="escuro"] .lanc-modo-op, html[data-tema="escuro"] .vig-tab, html[data-tema="escuro"] .parc-tab, html[data-tema="escuro"] .modal-lanc-pro .lanc-parc-total { background: #22262d; border-color: #363b45; color: #c3c8cf; }
+        html[data-tema="escuro"] .lanc-modo-op b, html[data-tema="escuro"] .lanc-bloco-tit, html[data-tema="escuro"] .modal-lanc-pro .form-section-title, html[data-tema="escuro"] .vig-meses, html[data-tema="escuro"] .vig-sub, html[data-tema="escuro"] .lanc-acoes-resumo b { color: #e3e6ea; }
+        html[data-tema="escuro"] .lanc-modo-op.ativo { background: rgba(255,122,66,.12); border-color: var(--cor-primaria); }
+        html[data-tema="escuro"] .lanc-modo-op.ativo b { color: #ffb08a; }
+        html[data-tema="escuro"] .lanc-bloco { background: #1f2228; border-color: #2f343d; }
+        html[data-tema="escuro"] .vig-row, html[data-tema="escuro"] .parc-row { border-color: #2f343d; }
+        html[data-tema="escuro"] .vig-row.vig-head, html[data-tema="escuro"] .parc-row.parc-head, html[data-tema="escuro"] .parc-body .parc-row:nth-child(even) { background: #262a32; }
+        html[data-tema="escuro"] .parc-body .parc-row:hover { background: rgba(255,122,66,.06); }
+        html[data-tema="escuro"] .vig-row input, html[data-tema="escuro"] .parc-row input, html[data-tema="escuro"] .vig-reaj input, html[data-tema="escuro"] .parc-ferr-dia input, html[data-tema="escuro"] .vig-atalhos button, html[data-tema="escuro"] .parc-ferr button, html[data-tema="escuro"] .lanc-btn-add { background: #1b1e24; border-color: #3a3f48; color: #d6d9de; }
+        html[data-tema="escuro"] .vig-n, html[data-tema="escuro"] .parc-row .parc-num { background: #2a2e36; color: #c3c8cf; }
+        html[data-tema="escuro"] .vig-ini { color: #c3c8cf; }
+        html[data-tema="escuro"] .modal-lanc-pro .form-section { border-color: #2f343d; }
+
         /* ===== Modal de opções do PDF da DRE ===== */
         .modal-content.modal-pdf-dre { max-width: 480px; }
         .pdf-dre-secao { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--cor-primaria); margin: 4px 0 8px; }
@@ -5683,14 +5830,14 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
 <div class="modal" id="modalLancarReceber">
     <div class="modal-content modal-lancamento modal-lanc-pro lanc-rec">
         <div class="modal-header">
-            <span>📥 Novo Lançamento a Receber</span>
+            <span class="lanc-head-tit"><span class="lanc-head-ico">📥</span><span class="lanc-head-txt"><b>Novo Lançamento a Receber</b><small>Venda, serviço, mensalidade ou receita recorrente</small></span></span>
             <button type="button" class="modal-close" onclick="closeModal('modalLancarReceber')">&times;</button>
         </div>
         <form onsubmit="salvarContaReceber(event)" autocomplete="off">
             <div class="alert" id="alertModalReceber"></div>
 
             <div class="form-section">
-                <div class="form-section-title">👤 Cliente e descrição</div>
+                <div class="form-section-title"><span class="lanc-step">1</span>Cliente e descrição</div>
                 <div class="lanc-grid lanc-grid-2">
                     <div class="form-group">
                         <label>Cliente <span class="req">*</span></label>
@@ -5721,8 +5868,25 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">💰 Valor e condições</div>
-                <div class="lanc-grid lanc-grid-4">
+                <div class="form-section-title"><span class="lanc-step">2</span>Valor e condições</div>
+
+                <div class="lanc-modo" id="modoReceber" role="radiogroup" aria-label="Condição do lançamento">
+                    <button type="button" class="lanc-modo-op ativo" data-modo="unico" role="radio" aria-checked="true" onclick="_lancSetModo('Receber','unico')">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+                        <span><b>Único</b><small>Um só vencimento</small></span>
+                    </button>
+                    <button type="button" class="lanc-modo-op" data-modo="parcelado" role="radio" aria-checked="false" onclick="_lancSetModo('Receber','parcelado')">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="5" height="14" rx="1.5"/><rect x="9.5" y="5" width="5" height="14" rx="1.5"/><rect x="16" y="5" width="5" height="14" rx="1.5"/></svg>
+                        <span><b>Parcelado</b><small>Divide o total em parcelas</small></span>
+                    </button>
+                    <button type="button" class="lanc-modo-op" data-modo="fixo" role="radio" aria-checked="false" onclick="_lancSetModo('Receber','fixo')">
+                        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+                        <span><b>Fixo mensal</b><small>Recorrente, com vigências</small></span>
+                    </button>
+                </div>
+                <input type="checkbox" id="custoFixoReceber" class="lanc-oculto" tabindex="-1" aria-hidden="true" onchange="toggleCustoFixoReceber()">
+
+                <div class="lanc-grid lanc-grid-auto">
                     <div class="form-group">
                         <label id="labelValorReceber">Valor total <span class="req">*</span></label>
                         <div class="lanc-input-moeda">
@@ -5738,8 +5902,8 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
                         <label id="labelVencReceber">1º vencimento <span class="req">*</span></label>
                         <input type="date" id="vencimentoReceber" required oninput="calcularParcelasReceber()">
                     </div>
-                    <div class="form-group" id="parcelasReceberWrap">
-                        <label>Parcelas</label>
+                    <div class="form-group" id="parcelasReceberWrap" style="display:none;">
+                        <label>Nº de parcelas</label>
                         <div class="lanc-stepper">
                             <button type="button" onclick="_lancPassoParcelas('Receber',-1)" aria-label="Menos parcelas">−</button>
                             <input type="number" id="parcelasReceber" min="1" max="120" value="1" oninput="calcularParcelasReceber()">
@@ -5758,15 +5922,48 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
                     <span class="lanc-parc-resumo" id="resumoParcelasReceber"></span>
                 </div>
 
-                <!-- Parcelas: caixas com data e valor editáveis -->
-                <div id="previewParcelasReceber" class="lanc-parcelas" style="display:none;">
-                    <div class="lanc-parcelas-topo">
-                        <span id="previewParcelasReceberTitulo">Parcelas</span>
+                <!-- Vigências do lançamento fixo: cada uma com seu valor mensal (reajustes) -->
+                <div id="vigenciaReceberWrap" class="lanc-bloco lanc-vig" style="display:none;">
+                    <div class="lanc-bloco-topo">
+                        <span class="lanc-bloco-tit">Vigências <span class="lanc-badge" id="vigQtdReceber">1</span></span>
+                        <span class="lanc-dica">Cada vigência tem seu próprio valor mensal — use para reajustes de aluguel, contratos e mensalidades.</span>
+                    </div>
+                    <div class="vig-tab">
+                        <div class="vig-row vig-head"><span>#</span><span>Início</span><span>Vigente até</span><span>Valor mensal</span><span>Meses</span><span>Subtotal</span><span></span></div>
+                        <div id="listaVigenciasReceber"></div>
+                    </div>
+                    <div class="vig-acoes">
+                        <button type="button" class="lanc-btn-add" onclick="_vigAdicionar('Receber')">+ Adicionar vigência</button>
+                        <label class="vig-reaj" title="Ao adicionar, a nova vigência já vem com o valor reajustado">com reajuste de
+                            <input type="number" id="vigReajusteReceber" step="0.01" placeholder="0"> %</label>
+                        <span class="vig-atalhos">Duração da última:
+                            <button type="button" onclick="_vigDuracao('Receber',6)">6m</button><button type="button" onclick="_vigDuracao('Receber',12)">12m</button><button type="button" onclick="_vigDuracao('Receber',24)">24m</button><button type="button" onclick="_vigDuracao('Receber',36)">36m</button>
+                        </span>
+                    </div>
+                    <input type="month" id="vigenciaReceber" class="lanc-oculto" tabindex="-1" aria-hidden="true" oninput="calcularParcelasReceber()">
+                </div>
+
+                <!-- Parcelas / meses: tabela com data e valor editáveis -->
+                <div id="previewParcelasReceber" class="lanc-bloco lanc-parcelas" style="display:none;">
+                    <div class="lanc-bloco-topo">
+                        <span class="lanc-bloco-tit" id="previewParcelasReceberTitulo">Parcelas</span>
                         <span id="dicaParcelasReceber" class="lanc-dica">Edite data e valor de cada parcela — o restante é recalculado para fechar o total.</span>
                     </div>
-                    <div id="listaParcelasReceber" class="parc-grid"></div>
+                    <div class="parc-ferr">
+                        <span class="parc-ferr-dia" id="ferrDiaReceber">
+                            <label for="parcDiaReceber">Vencer todo dia</label>
+                            <input type="number" id="parcDiaReceber" min="1" max="31" placeholder="dd" onkeydown="if(event.key==='Enter'){event.preventDefault();_lancAplicarDia('Receber');}">
+                            <button type="button" onclick="_lancAplicarDia('Receber')">Aplicar</button>
+                        </span>
+                        <button type="button" onclick="_lancDiaUtil('Receber')" title="Datas que caem em sábado ou domingo passam para a segunda-feira seguinte">Fim de semana → dia útil</button>
+                        <button type="button" onclick="_lancRestaurarDatas('Receber')" title="Volta as datas ao cálculo automático">↺ Restaurar datas</button>
+                    </div>
+                    <div class="parc-tab">
+                        <div class="parc-row parc-head"><span>Nº</span><span>Vencimento</span><span>Valor</span><span id="parcColExtraReceber">%</span><span class="parc-col-baixa">Recebido</span></div>
+                        <div id="listaParcelasReceber" class="parc-body"></div>
+                    </div>
                     <div id="totalParcelasReceberLinha" class="lanc-parc-total">
-                        <div><span>Soma das parcelas</span><b id="totalParcelasReceber">R$ 0,00</b></div>
+                        <div><span id="totalParcelasReceberRotulo">Soma das parcelas</span><b id="totalParcelasReceber">R$ 0,00</b></div>
                         <div id="difParcelasReceberBox"><span>Diferença</span><b id="difParcelasReceber">R$ 0,00</b></div>
                         <div class="lanc-parc-acoes" id="acoesParcelasReceber">
                             <button type="button" onclick="_lancRedistribuir('Receber')" title="Divide o valor total igualmente entre as parcelas">↺ Dividir igualmente</button>
@@ -5778,24 +5975,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">🔁 Recorrência</div>
-                <label class="toggle-fixo" for="custoFixoReceber">
-                    <input type="checkbox" id="custoFixoReceber" onchange="toggleCustoFixoReceber()">
-                    <span class="toggle-fixo-texto">
-                        <span class="toggle-fixo-titulo">Lançamento fixo (recorrente)</span>
-                        <span class="toggle-fixo-sub">Repete o mesmo valor todo mês até a data de vigência informada</span>
-                    </span>
-                </label>
-                <div id="vigenciaReceberWrap" class="vigencia-wrap" style="display:none;">
-                    <div class="form-group">
-                        <label>Vigente até (mês/ano) <span class="req">*</span></label>
-                        <input type="month" id="vigenciaReceber" oninput="calcularParcelasReceber()">
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-section">
-                <div class="form-section-title">✅ Recebimento</div>
+                <div class="form-section-title"><span class="lanc-step">3</span>Recebimento</div>
                 <label class="toggle-fixo toggle-baixa" for="baixarReceber">
                     <input type="checkbox" id="baixarReceber" onchange="toggleBaixaReceber()">
                     <span class="toggle-fixo-texto">
@@ -5835,7 +6015,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">📝 Informações adicionais</div>
+                <div class="form-section-title"><span class="lanc-step">4</span>Informações adicionais</div>
                 <div class="lanc-grid lanc-grid-nf">
                     <div class="form-group">
                         <label>Nº Nota Fiscal</label>
@@ -5851,7 +6031,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             <div class="form-actions lanc-acoes">
                 <span class="lanc-acoes-resumo" id="resumoSalvarReceber"></span>
                 <button type="button" class="btn btn-secondary" onclick="closeModal('modalLancarReceber')">Cancelar</button>
-                <button type="submit" class="btn btn-success" id="btnSalvarReceber">💾 Salvar</button>
+                <button type="submit" class="btn btn-success" id="btnSalvarReceber" title="Salvar (Ctrl+Enter)">💾 Salvar</button>
             </div>
         </form>
     </div>
@@ -5861,14 +6041,14 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
 <div class="modal" id="modalLancarPagar">
     <div class="modal-content modal-lancamento modal-lanc-pro lanc-pag">
         <div class="modal-header">
-            <span>📤 Novo Lançamento a Pagar</span>
+            <span class="lanc-head-tit"><span class="lanc-head-ico">📤</span><span class="lanc-head-txt"><b>Novo Lançamento a Pagar</b><small>Despesa, compra ou custo fixo</small></span></span>
             <button type="button" class="modal-close" onclick="closeModal('modalLancarPagar')">&times;</button>
         </div>
         <form onsubmit="salvarContaPagar(event)" autocomplete="off">
             <div class="alert" id="alertModalPagar"></div>
 
             <div class="form-section">
-                <div class="form-section-title">📁 Categoria e descrição</div>
+                <div class="form-section-title"><span class="lanc-step">1</span>Categoria e descrição</div>
                 <div class="lanc-grid lanc-grid-2">
                     <div class="form-group">
                         <label>Categoria <span class="req">*</span></label>
@@ -5903,8 +6083,25 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">💰 Valor e condições</div>
-                <div class="lanc-grid lanc-grid-4">
+                <div class="form-section-title"><span class="lanc-step">2</span>Valor e condições</div>
+
+                <div class="lanc-modo" id="modoPagar" role="radiogroup" aria-label="Condição do lançamento">
+                    <button type="button" class="lanc-modo-op ativo" data-modo="unico" role="radio" aria-checked="true" onclick="_lancSetModo('Pagar','unico')">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+                        <span><b>Único</b><small>Um só vencimento</small></span>
+                    </button>
+                    <button type="button" class="lanc-modo-op" data-modo="parcelado" role="radio" aria-checked="false" onclick="_lancSetModo('Pagar','parcelado')">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="5" height="14" rx="1.5"/><rect x="9.5" y="5" width="5" height="14" rx="1.5"/><rect x="16" y="5" width="5" height="14" rx="1.5"/></svg>
+                        <span><b>Parcelado</b><small>Divide o total em parcelas</small></span>
+                    </button>
+                    <button type="button" class="lanc-modo-op" data-modo="fixo" role="radio" aria-checked="false" onclick="_lancSetModo('Pagar','fixo')">
+                        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+                        <span><b>Custo fixo</b><small>Recorrente, com vigências</small></span>
+                    </button>
+                </div>
+                <input type="checkbox" id="custoFixoPagar" class="lanc-oculto" tabindex="-1" aria-hidden="true" onchange="toggleCustoFixoPagar()">
+
+                <div class="lanc-grid lanc-grid-auto">
                     <div class="form-group">
                         <label id="labelValorPagar">Valor total <span class="req">*</span></label>
                         <div class="lanc-input-moeda">
@@ -5920,8 +6117,8 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
                         <label id="labelVencPagar">1º vencimento <span class="req">*</span></label>
                         <input type="date" id="vencimentoPagar" required oninput="calcularParcelasPagar()">
                     </div>
-                    <div class="form-group" id="parcelasPagarWrap">
-                        <label>Parcelas</label>
+                    <div class="form-group" id="parcelasPagarWrap" style="display:none;">
+                        <label>Nº de parcelas</label>
                         <div class="lanc-stepper">
                             <button type="button" onclick="_lancPassoParcelas('Pagar',-1)" aria-label="Menos parcelas">−</button>
                             <input type="number" id="parcelasPagar" min="1" max="120" value="1" oninput="calcularParcelasPagar()">
@@ -5940,15 +6137,48 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
                     <span class="lanc-parc-resumo" id="resumoParcelasPagar"></span>
                 </div>
 
-                <!-- Parcelas: caixas com data e valor editáveis -->
-                <div id="previewParcelasPagar" class="lanc-parcelas" style="display:none;">
-                    <div class="lanc-parcelas-topo">
-                        <span id="previewParcelasPagarTitulo">Parcelas</span>
+                <!-- Vigências do lançamento fixo: cada uma com seu valor mensal (reajustes) -->
+                <div id="vigenciaPagarWrap" class="lanc-bloco lanc-vig" style="display:none;">
+                    <div class="lanc-bloco-topo">
+                        <span class="lanc-bloco-tit">Vigências <span class="lanc-badge" id="vigQtdPagar">1</span></span>
+                        <span class="lanc-dica">Cada vigência tem seu próprio valor mensal — use para reajustes de aluguel, contratos e mensalidades.</span>
+                    </div>
+                    <div class="vig-tab">
+                        <div class="vig-row vig-head"><span>#</span><span>Início</span><span>Vigente até</span><span>Valor mensal</span><span>Meses</span><span>Subtotal</span><span></span></div>
+                        <div id="listaVigenciasPagar"></div>
+                    </div>
+                    <div class="vig-acoes">
+                        <button type="button" class="lanc-btn-add" onclick="_vigAdicionar('Pagar')">+ Adicionar vigência</button>
+                        <label class="vig-reaj" title="Ao adicionar, a nova vigência já vem com o valor reajustado">com reajuste de
+                            <input type="number" id="vigReajustePagar" step="0.01" placeholder="0"> %</label>
+                        <span class="vig-atalhos">Duração da última:
+                            <button type="button" onclick="_vigDuracao('Pagar',6)">6m</button><button type="button" onclick="_vigDuracao('Pagar',12)">12m</button><button type="button" onclick="_vigDuracao('Pagar',24)">24m</button><button type="button" onclick="_vigDuracao('Pagar',36)">36m</button>
+                        </span>
+                    </div>
+                    <input type="month" id="vigenciaPagar" class="lanc-oculto" tabindex="-1" aria-hidden="true" oninput="calcularParcelasPagar()">
+                </div>
+
+                <!-- Parcelas / meses: tabela com data e valor editáveis -->
+                <div id="previewParcelasPagar" class="lanc-bloco lanc-parcelas" style="display:none;">
+                    <div class="lanc-bloco-topo">
+                        <span class="lanc-bloco-tit" id="previewParcelasPagarTitulo">Parcelas</span>
                         <span id="dicaParcelasPagar" class="lanc-dica">Edite data e valor de cada parcela — o restante é recalculado para fechar o total.</span>
                     </div>
-                    <div id="listaParcelasPagar" class="parc-grid"></div>
+                    <div class="parc-ferr">
+                        <span class="parc-ferr-dia" id="ferrDiaPagar">
+                            <label for="parcDiaPagar">Vencer todo dia</label>
+                            <input type="number" id="parcDiaPagar" min="1" max="31" placeholder="dd" onkeydown="if(event.key==='Enter'){event.preventDefault();_lancAplicarDia('Pagar');}">
+                            <button type="button" onclick="_lancAplicarDia('Pagar')">Aplicar</button>
+                        </span>
+                        <button type="button" onclick="_lancDiaUtil('Pagar')" title="Datas que caem em sábado ou domingo passam para a segunda-feira seguinte">Fim de semana → dia útil</button>
+                        <button type="button" onclick="_lancRestaurarDatas('Pagar')" title="Volta as datas ao cálculo automático">↺ Restaurar datas</button>
+                    </div>
+                    <div class="parc-tab">
+                        <div class="parc-row parc-head"><span>Nº</span><span>Vencimento</span><span>Valor</span><span id="parcColExtraPagar">%</span><span class="parc-col-baixa">Pago</span></div>
+                        <div id="listaParcelasPagar" class="parc-body"></div>
+                    </div>
                     <div id="totalParcelasPagarLinha" class="lanc-parc-total">
-                        <div><span>Soma das parcelas</span><b id="totalParcelasPagar">R$ 0,00</b></div>
+                        <div><span id="totalParcelasPagarRotulo">Soma das parcelas</span><b id="totalParcelasPagar">R$ 0,00</b></div>
                         <div id="difParcelasPagarBox"><span>Diferença</span><b id="difParcelasPagar">R$ 0,00</b></div>
                         <div class="lanc-parc-acoes" id="acoesParcelasPagar">
                             <button type="button" onclick="_lancRedistribuir('Pagar')" title="Divide o valor total igualmente entre as parcelas">↺ Dividir igualmente</button>
@@ -5960,24 +6190,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">🔁 Recorrência</div>
-                <label class="toggle-fixo" for="custoFixoPagar">
-                    <input type="checkbox" id="custoFixoPagar" onchange="toggleCustoFixoPagar()">
-                    <span class="toggle-fixo-texto">
-                        <span class="toggle-fixo-titulo">Lançamento fixo (custo fixo recorrente)</span>
-                        <span class="toggle-fixo-sub">Repete o mesmo valor todo mês até a data de vigência informada</span>
-                    </span>
-                </label>
-                <div id="vigenciaPagarWrap" class="vigencia-wrap" style="display:none;">
-                    <div class="form-group">
-                        <label>Vigente até (mês/ano) <span class="req">*</span></label>
-                        <input type="month" id="vigenciaPagar" oninput="calcularParcelasPagar()">
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-section">
-                <div class="form-section-title">💳 Pagamento</div>
+                <div class="form-section-title"><span class="lanc-step">3</span>Pagamento</div>
                 <label class="toggle-fixo toggle-baixa" for="baixarPagar">
                     <input type="checkbox" id="baixarPagar" onchange="toggleBaixaPagar()">
                     <span class="toggle-fixo-texto">
@@ -6017,7 +6230,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             </div>
 
             <div class="form-section">
-                <div class="form-section-title">📝 Informações adicionais</div>
+                <div class="form-section-title"><span class="lanc-step">4</span>Informações adicionais</div>
                 <div class="lanc-grid lanc-grid-nf">
                     <div class="form-group">
                         <label>Nº Nota Fiscal</label>
@@ -6033,7 +6246,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             <div class="form-actions lanc-acoes">
                 <span class="lanc-acoes-resumo" id="resumoSalvarPagar"></span>
                 <button type="button" class="btn btn-secondary" onclick="closeModal('modalLancarPagar')">Cancelar</button>
-                <button type="submit" class="btn btn-success" id="btnSalvarPagar">💾 Salvar</button>
+                <button type="submit" class="btn btn-success" id="btnSalvarPagar" title="Salvar (Ctrl+Enter)">💾 Salvar</button>
             </div>
         </form>
     </div>
@@ -13894,12 +14107,12 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         $('vencimento' + P).value = '';
         $('parcelas' + P).value = '1';
         $('parcelas' + P).disabled = false;
-        $('parcelas' + P + 'Wrap').style.display = '';
         $('intervalo' + P).value = 'mensal';
         $('intervalo' + P + 'Wrap').style.display = 'none';
         $('custoFixo' + P).checked = false;
         $('vigencia' + P).value = '';
-        $('vigencia' + P + 'Wrap').style.display = 'none';
+        $('vigReajuste' + P).value = '';
+        $('parcDia' + P).value = '';
         $('notaFiscal' + P).value = '';
         $('observacoes' + P).value = '';
         $('previewParcelas' + P).style.display = 'none';
@@ -13912,6 +14125,9 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         $('modalLancar' + P).querySelector('.modal-lanc-pro').classList.remove('lanc-com-baixa');
         atualizarSelectBancosModal('banco' + P + 'Lanc');
         window['_parcelas' + P + 'Atual'] = null;
+        window['_vig' + P] = null;
+        window['_modo' + P] = 'unico';
+        _lancAplicarModoUI(P);
         _lancAtualizarRotulos(P);
         _lancAtualizarResumo(P);
     }
@@ -13948,32 +14164,64 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
     }
     function _lancDataHoje(id) { const el = document.getElementById(id); if (el) { el.value = _hojeISO(); el.dispatchEvent(new Event('change')); } }
 
+    // ================================================================
+    // MODO DO LANÇAMENTO: Único · Parcelado · Fixo (recorrente)
+    // ================================================================
+    function _lancModo(P) {
+        if (document.getElementById('custoFixo' + P).checked) return 'fixo';
+        const n = parseInt(document.getElementById('parcelas' + P).value, 10) || 1;
+        if (n > 1) return 'parcelado';
+        return window['_modo' + P] === 'parcelado' ? 'parcelado' : 'unico';
+    }
+
+    function _lancSetModo(P, modo) {
+        const $ = id => document.getElementById(id);
+        window['_modo' + P] = modo;
+        $('custoFixo' + P).checked = modo === 'fixo';
+        $('parcelas' + P).disabled = modo === 'fixo';
+        if (modo === 'unico' || modo === 'fixo') $('parcelas' + P).value = '1';
+        if (modo === 'parcelado' && (parseInt($('parcelas' + P).value, 10) || 1) < 2) $('parcelas' + P).value = '2';
+        if (modo !== 'fixo') window['_parcelas' + P + 'Atual'] = null;
+        _lancAplicarModoUI(P);
+        calcularParcelasGenerico(P);
+    }
+
+    function _lancAplicarModoUI(P) {
+        const $ = id => document.getElementById(id);
+        const modo = _lancModo(P);
+        document.querySelectorAll('#modo' + P + ' .lanc-modo-op').forEach(b => {
+            const on = b.dataset.modo === modo;
+            b.classList.toggle('ativo', on);
+            b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        $('parcelas' + P + 'Wrap').style.display = modo === 'parcelado' ? '' : 'none';
+        $('vigencia' + P + 'Wrap').style.display = modo === 'fixo' ? 'block' : 'none';
+        if (modo !== 'parcelado') $('intervalo' + P + 'Wrap').style.display = 'none';
+    }
+
     function _lancPassoParcelas(P, delta) {
         const el = document.getElementById('parcelas' + P);
         if (el.disabled) return;
         const n = Math.min(120, Math.max(1, (parseInt(el.value, 10) || 1) + delta));
+        if (n <= 1) { _lancSetModo(P, 'unico'); return; }
         el.value = n;
         calcularParcelasGenerico(P);
     }
 
-    // Rótulos mudam conforme o modo: fixo mostra "Valor mensal" e "1º vencimento".
+    // Rótulos mudam conforme o modo.
     function _lancAtualizarRotulos(P) {
-        const fixo = document.getElementById('custoFixo' + P).checked;
-        const n = parseInt(document.getElementById('parcelas' + P).value, 10) || 1;
-        document.getElementById('labelValor' + P).innerHTML = (fixo ? 'Valor mensal' : 'Valor total') + ' <span class="req">*</span>';
-        document.getElementById('labelVenc' + P).innerHTML = (fixo || n > 1 ? '1º vencimento' : (P === 'Pagar' ? 'Data prevista de pagamento' : 'Data prevista de recebimento')) + ' <span class="req">*</span>';
+        const modo = _lancModo(P);
+        const nVig = (window['_vig' + P] || []).length;
+        const rotValor = modo === 'fixo' ? (nVig > 1 ? 'Valor mensal inicial' : 'Valor mensal') : 'Valor total';
+        const rotVenc = modo === 'unico' ? (P === 'Pagar' ? 'Data prevista de pagamento' : 'Data prevista de recebimento') : '1º vencimento';
+        document.getElementById('labelValor' + P).innerHTML = rotValor + ' <span class="req">*</span>';
+        document.getElementById('labelVenc' + P).innerHTML = rotVenc + ' <span class="req">*</span>';
     }
 
-    // ================================================================
-    // CUSTO FIXO (LANÇAMENTO RECORRENTE)
-    // ================================================================
+    // Compatibilidade: código antigo (e o preenchimento por voz) marca o checkbox e chama esta função.
     function _toggleCustoFixo(P) {
         const marcado = document.getElementById('custoFixo' + P).checked;
-        document.getElementById('vigencia' + P + 'Wrap').style.display = marcado ? 'block' : 'none';
-        document.getElementById('parcelas' + P + 'Wrap').style.display = marcado ? 'none' : '';
-        document.getElementById('parcelas' + P).disabled = marcado;
-        if (marcado) document.getElementById('parcelas' + P).value = '1';
-        calcularParcelasGenerico(P);
+        _lancSetModo(P, marcado ? 'fixo' : (window['_modo' + P] === 'parcelado' ? 'parcelado' : 'unico'));
     }
     function toggleCustoFixoReceber() { _toggleCustoFixo('Receber'); }
     function toggleCustoFixoPagar()   { _toggleCustoFixo('Pagar'); }
@@ -13986,7 +14234,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         if (marcado) {
             atualizarSelectBancosModal('banco' + P + 'Lanc');
             const arr = window['_parcelas' + P + 'Atual'];
-            // por padrão, só a 1ª parcela é baixada
+            // por padrão, só a 1ª parcela / 1º mês é baixado
             if (arr && !arr.some(p => p.pago)) arr[0].pago = true;
             if (arr) _renderizarParcelasEditaveis(P, arr);
         }
@@ -14006,7 +14254,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
     }
 
     // ================================================================
-    // PREVIEW DE PARCELAS / RECORRÊNCIA
+    // DATAS
     // ================================================================
     // Soma meses mantendo o dia — e, quando o mês não tem aquele dia (ex.: 31/01 + 1
     // mês), usa o último dia do mês (28/29 fev) em vez de "pular" para março.
@@ -14026,6 +14274,25 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         if (!intervalo || intervalo === 'mensal') return addMonths(dataBase, i);
         return _addDias(dataBase, i * (parseInt(intervalo, 10) || 30));
     }
+    const _DIAS_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    function _lancDiaSemana(dateStr) {
+        if (!dateStr) return { txt: '', fds: false };
+        const i = new Date(dateStr + 'T12:00:00').getDay();
+        return { txt: _DIAS_SEM[i], fds: i === 0 || i === 6 };
+    }
+    // Mês/ano no formato "AAAA-MM"
+    function _ym(dateStr) { return dateStr ? dateStr.slice(0, 7) : ''; }
+    function _ymAdd(ym, k) {
+        const [a, m] = ym.split('-').map(Number);
+        const d = new Date(a, m - 1 + k, 1, 12);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+    function _ymDiff(ini, fim) { // meses de ini até fim, inclusive
+        const [a1, m1] = ini.split('-').map(Number), [a2, m2] = fim.split('-').map(Number);
+        return (a2 - a1) * 12 + (m2 - m1) + 1;
+    }
+    const _MESES_ABR = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    function _ymFmt(ym) { if (!ym) return '—'; const [a, m] = ym.split('-').map(Number); return _MESES_ABR[m - 1] + '/' + a; }
 
     // Gera as parcelas em "centavos" para garantir que a soma bata exatamente
     // com o Valor Total (a diferença de arredondamento fica na última parcela)
@@ -14043,46 +14310,255 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
 
     const _lancBRL = v => 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    // Renderiza as parcelas como caixas compactas (nº · data · valor [· baixar]).
-    function _renderizarParcelasEditaveis(prefixo, arr) {
-        const lista = document.getElementById('listaParcelas' + prefixo);
-        if (!lista) return;
-        const rotuloPago = prefixo === 'Pagar' ? 'Pago' : 'Recebido';
-        lista.innerHTML = arr.map((p, i) =>
-            '<div class="parc-card' + (p.pago ? ' parc-pago' : '') + '" id="parcCard' + prefixo + i + '">' +
-                '<span class="parc-num">' + (i + 1) + '/' + arr.length + '</span>' +
-                '<input type="date" id="parcData' + prefixo + i + '" value="' + p.data + '" class="' + (p.manualData ? 'parc-manual' : '') + '"' +
-                    ' onchange="_editarParcela(\'' + prefixo + '\',' + i + ',\'data\',this.value)" title="Vencimento da parcela ' + (i + 1) + '">' +
-                '<input type="number" step="0.01" min="0" id="parcValor' + prefixo + i + '" value="' + Number(p.valor).toFixed(2) + '" class="' + (p.manualValor ? 'parc-manual' : '') + '"' +
-                    ' onchange="_editarParcela(\'' + prefixo + '\',' + i + ',\'valor\',this.value)" title="Valor da parcela ' + (i + 1) + '">' +
-                '<label class="parc-chk"><input type="checkbox" id="parcPago' + prefixo + i + '"' + (p.pago ? ' checked' : '') +
-                    ' onchange="_editarParcela(\'' + prefixo + '\',' + i + ',\'pago\',this.checked)"> ' + rotuloPago + ' agora</label>' +
-            '</div>'
-        ).join('');
-        _lancAtualizarTotais(prefixo);
+    // ================================================================
+    // VIGÊNCIAS DO LANÇAMENTO FIXO
+    // Cada vigência = { fim: 'AAAA-MM', valor }. O início de cada uma é automático:
+    // a 1ª começa no mês do 1º vencimento e as seguintes no mês após o fim da anterior.
+    // ================================================================
+    function _vigGarantir(P) {
+        const hid = document.getElementById('vigencia' + P);
+        const valor = parseFloat(document.getElementById('valor' + P).value) || 0;
+        let v = window['_vig' + P];
+        if (!v || !v.length) v = window['_vig' + P] = [{ fim: hid.value || '', valor }];
+        // 1ª vigência ↔ campo "Valor mensal"; última vigência ↔ campo oculto "vigente até"
+        v[0].valor = valor;
+        if (hid.value && hid.value !== v[v.length - 1].fim) v[v.length - 1].fim = hid.value;
+        // sugestão inicial: 12 meses a partir do 1º vencimento
+        const venc = document.getElementById('vencimento' + P).value;
+        if (v.length === 1 && !v[0].fim && venc) v[0].fim = _ymAdd(_ym(venc), 11);
+        hid.value = v[v.length - 1].fim || '';
+        return v;
     }
 
-    // Atualiza soma, diferença em relação ao valor total e o resumo do botão salvar.
+    function _vigPeriodos(P) {
+        const v = window['_vig' + P] || [];
+        const venc = document.getElementById('vencimento' + P).value;
+        let ini = venc ? _ym(venc) : '';
+        return v.map((g, i) => {
+            const meses = (ini && g.fim) ? _ymDiff(ini, g.fim) : 0;
+            const r = { i, ini, fim: g.fim, valor: g.valor, meses: meses > 0 ? meses : 0, erro: !!(ini && g.fim && meses <= 0) };
+            if (meses > 0) ini = _ymAdd(g.fim, 1);
+            return r;
+        });
+    }
+
+    function _vigRender(P) {
+        const per = _vigPeriodos(P);
+        const q = "'" + P + "'";
+        document.getElementById('listaVigencias' + P).innerHTML = per.map(p =>
+            '<div class="vig-row' + (p.erro ? ' vig-erro' : '') + '" id="vigRow' + P + p.i + '">' +
+                '<span class="vig-n">' + (p.i + 1) + '</span>' +
+                '<span class="vig-ini" title="Início da vigência">' + _ymFmt(p.ini) + '</span>' +
+                '<input type="month" value="' + (p.fim || '') + '"' + (p.ini ? ' min="' + p.ini + '"' : '') + ' aria-label="Vigente até"' +
+                    ' onchange="_vigEditar(' + q + ',' + p.i + ',\'fim\',this.value)">' +
+                '<div class="lanc-input-moeda"><span>R$</span><input type="number" step="0.01" min="0" id="vigValor' + P + p.i + '"' +
+                    ' value="' + (p.valor ? Number(p.valor).toFixed(2) : '') + '" placeholder="0,00" aria-label="Valor mensal da vigência ' + (p.i + 1) + '"' +
+                    ' oninput="_vigEditar(' + q + ',' + p.i + ',\'valor\',this.value,true)" onchange="_vigEditar(' + q + ',' + p.i + ',\'valor\',this.value)"></div>' +
+                '<span class="vig-meses" id="vigMeses' + P + p.i + '"></span>' +
+                '<span class="vig-sub" id="vigSub' + P + p.i + '"></span>' +
+                '<button type="button" class="vig-del" title="Remover vigência"' + (per.length === 1 ? ' disabled' : '') +
+                    ' onclick="_vigRemover(' + q + ',' + p.i + ')" aria-label="Remover vigência ' + (p.i + 1) + '">×</button>' +
+            '</div>'
+        ).join('');
+        document.getElementById('vigQtd' + P).textContent = per.length;
+        _vigAtualizarSubs(P, per);
+    }
+
+    // Atualiza meses, subtotal e variação (%) de cada vigência sem redesenhar os campos.
+    function _vigAtualizarSubs(P, per) {
+        per = per || _vigPeriodos(P);
+        per.forEach(p => {
+            const mEl = document.getElementById('vigMeses' + P + p.i);
+            const sEl = document.getElementById('vigSub' + P + p.i);
+            if (mEl) mEl.textContent = p.meses || '—';
+            if (!sEl) return;
+            let varia = '';
+            const ant = p.i > 0 ? per[p.i - 1].valor : 0;
+            if (ant > 0 && p.valor > 0 && Math.abs(p.valor - ant) >= 0.005) {
+                const pct = (p.valor / ant - 1) * 100;
+                varia = '<small class="' + (pct > 0 ? 'up' : 'down') + '">' + (pct > 0 ? '▲ ' : '▼ ') +
+                        Math.abs(pct).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%</small>';
+            }
+            sEl.innerHTML = (p.meses && p.valor ? _lancBRL(p.meses * p.valor) : '—') + varia;
+        });
+        document.getElementById('vigQtd' + P).textContent = per.length;
+    }
+
+    function _vigEditar(P, i, campo, val, aoVivo) {
+        const v = window['_vig' + P];
+        if (!v || !v[i]) return;
+        if (campo === 'fim') {
+            v[i].fim = val || '';
+            if (i === v.length - 1) document.getElementById('vigencia' + P).value = v[i].fim;
+        } else {
+            const n = parseFloat(val);
+            v[i].valor = (isNaN(n) || n < 0) ? 0 : Math.round(n * 100) / 100;
+            if (i === 0) document.getElementById('valor' + P).value = v[0].valor ? v[0].valor.toFixed(2) : '';
+        }
+        _calcFixo(P, !aoVivo);
+    }
+
+    function _vigAdicionar(P) {
+        const v = _vigGarantir(P);
+        const alertId = 'alertModal' + P;
+        if (!document.getElementById('vencimento' + P).value) {
+            showAlert('Informe o 1º vencimento antes de adicionar vigências.', alertId, 'error');
+            document.getElementById('vencimento' + P).focus();
+            return;
+        }
+        const per = _vigPeriodos(P);
+        const ult = per[per.length - 1];
+        if (!ult.fim || ult.erro) {
+            showAlert('Defina até quando vai a vigência ' + per.length + ' antes de adicionar outra.', alertId, 'error');
+            return;
+        }
+        const reaj = parseFloat(document.getElementById('vigReajuste' + P).value) || 0;
+        const novoValor = Math.round((ult.valor || 0) * (1 + reaj / 100) * 100) / 100;
+        const ini = _ymAdd(ult.fim, 1);
+        v.push({ fim: _ymAdd(ini, 11), valor: novoValor });
+        document.getElementById('vigencia' + P).value = v[v.length - 1].fim;
+        _calcFixo(P);
+        const inp = document.getElementById('vigValor' + P + (v.length - 1));
+        if (inp) { inp.focus(); inp.select(); }
+    }
+
+    function _vigRemover(P, i) {
+        const v = window['_vig' + P];
+        if (!v || v.length <= 1 || !v[i]) return;
+        v.splice(i, 1);
+        if (i === 0) document.getElementById('valor' + P).value = v[0].valor ? v[0].valor.toFixed(2) : '';
+        document.getElementById('vigencia' + P).value = v[v.length - 1].fim || '';
+        _calcFixo(P);
+    }
+
+    // Atalho: define a duração (em meses) da última vigência.
+    function _vigDuracao(P, meses) {
+        const v = _vigGarantir(P);
+        const per = _vigPeriodos(P);
+        const ult = per[per.length - 1];
+        if (!ult.ini) {
+            showAlert('Informe o 1º vencimento primeiro.', 'alertModal' + P, 'error');
+            document.getElementById('vencimento' + P).focus();
+            return;
+        }
+        v[v.length - 1].fim = _ymAdd(ult.ini, meses - 1);
+        document.getElementById('vigencia' + P).value = v[v.length - 1].fim;
+        _calcFixo(P);
+    }
+
+    function _fixoChave(P) {
+        return document.getElementById('vencimento' + P).value + '|' +
+               _vigPeriodos(P).map(p => p.fim + ':' + p.valor).join(',');
+    }
+
+    // Gera os meses do lançamento fixo (editáveis) a partir das vigências.
+    function _calcFixo(P, redesenharVig) {
+        const $ = id => document.getElementById(id);
+        _vigGarantir(P);
+        if (redesenharVig !== false) _vigRender(P); else _vigAtualizarSubs(P);
+        _lancAtualizarRotulos(P);
+        const preview = $('previewParcelas' + P);
+        const dataBase = $('vencimento' + P).value;
+        const per = _vigPeriodos(P);
+        const n = per.reduce((s, p) => s + p.meses, 0);
+        $('intervalo' + P + 'Wrap').style.display = 'none';
+        if (!dataBase || n <= 0) {
+            preview.style.display = 'none';
+            window['_parcelas' + P + 'Atual'] = null;
+            _lancAtualizarResumo(P);
+            return;
+        }
+        const chave = _fixoChave(P);
+        const ant = window['_parcelas' + P + 'Atual'];
+        const novo = [];
+        let k = 0;
+        per.forEach(p => {
+            for (let j = 0; j < p.meses; j++, k++) {
+                novo.push({ data: addMonths(dataBase, k), valor: p.valor, vig: p.i, manualValor: false, manualData: false, pago: false });
+            }
+        });
+        if (ant && ant._fixo) novo.forEach((p, i) => {
+            const a = ant[i];
+            if (!a) return;
+            p.pago = a.pago;
+            if (ant._chave === chave) {
+                if (a.manualData) { p.data = a.data; p.manualData = true; }
+                if (a.manualValor) { p.valor = a.valor; p.manualValor = true; }
+            }
+        });
+        novo._fixo = true; novo._chave = chave;
+        if ($('baixar' + P).checked && !novo.some(p => p.pago)) novo[0].pago = true;
+        window['_parcelas' + P + 'Atual'] = novo;
+
+        $('previewParcelas' + P + 'Titulo').textContent = '🔁 Meses gerados (' + n + ')' + (per.length > 1 ? ' · ' + per.length + ' vigências' : '');
+        $('dicaParcelas' + P).textContent = 'Ajuste a data ou o valor de um mês específico, se precisar (ex.: mês com desconto).';
+        $('ferrDia' + P).style.display = '';
+        _renderizarParcelasEditaveis(P, novo);
+        preview.style.display = 'block';
+    }
+
+    // ================================================================
+    // PARCELAS / MESES — tabela editável
+    // ================================================================
+    function _renderizarParcelasEditaveis(prefixo, arr) {
+        const P = prefixo;
+        const lista = document.getElementById('listaParcelas' + P);
+        if (!lista) return;
+        const rotuloPago = P === 'Pagar' ? 'Pago' : 'Recebido';
+        const fixo = !!arr._fixo;
+        const multiVig = fixo && arr.some(p => p.vig > 0);
+        const q = "'" + P + "'";
+        const colExtra = document.getElementById('parcColExtra' + P);
+        if (colExtra) colExtra.textContent = fixo ? (multiVig ? 'Vig.' : '') : '%';
+        lista.innerHTML = arr.map((p, i) => {
+            const dow = _lancDiaSemana(p.data);
+            return '<div class="parc-row' + (p.pago ? ' parc-pago' : '') + '" id="parcCard' + P + i + '">' +
+                '<span class="parc-num">' + (i + 1) + '/' + arr.length + '</span>' +
+                '<span class="parc-data"><input type="date" id="parcData' + P + i + '" value="' + p.data + '" class="' + (p.manualData ? 'parc-manual' : '') + '"' +
+                    ' onchange="_editarParcela(' + q + ',' + i + ',\'data\',this.value)" aria-label="Vencimento ' + (i + 1) + '">' +
+                    '<em class="parc-dow' + (dow.fds ? ' fds' : '') + '" id="parcDow' + P + i + '" title="' + (dow.fds ? 'Cai no fim de semana' : '') + '">' + dow.txt + '</em></span>' +
+                '<span class="parc-valor"><input type="number" step="0.01" min="0" id="parcValor' + P + i + '" value="' + Number(p.valor).toFixed(2) + '" class="' + (p.manualValor ? 'parc-manual' : '') + '"' +
+                    ' onchange="_editarParcela(' + q + ',' + i + ',\'valor\',this.value)" aria-label="Valor ' + (i + 1) + '"></span>' +
+                '<span class="parc-extra" id="parcExtra' + P + i + '">' + (multiVig ? '<span class="vig-tag">V' + (p.vig + 1) + '</span>' : '') + '</span>' +
+                '<label class="parc-chk"><input type="checkbox" id="parcPago' + P + i + '"' + (p.pago ? ' checked' : '') +
+                    ' onchange="_editarParcela(' + q + ',' + i + ',\'pago\',this.checked)"> ' + rotuloPago + '</label>' +
+            '</div>';
+        }).join('');
+        _lancAtualizarTotais(P);
+    }
+
+    // Atualiza soma, diferença, % de cada parcela e o resumo do botão salvar.
     function _lancAtualizarTotais(P) {
         const arr = window['_parcelas' + P + 'Atual'];
-        const totalEl = document.getElementById('totalParcelas' + P);
-        const difEl = document.getElementById('difParcelas' + P);
-        const difBox = document.getElementById('difParcelas' + P + 'Box');
-        const acoes = document.getElementById('acoesParcelas' + P);
+        const $ = id => document.getElementById(id);
         if (!arr) { _lancAtualizarResumo(P); return; }
-        const totalInf = Math.round((parseFloat(document.getElementById('valor' + P).value) || 0) * 100);
         const soma = arr.reduce((s, p) => s + Math.round((Number(p.valor) || 0) * 100), 0);
+        $('totalParcelas' + P).textContent = _lancBRL(soma / 100);
+        if (arr._fixo) {
+            $('totalParcelas' + P + 'Rotulo').textContent = 'Total do período';
+            $('difParcelas' + P + 'Box').style.display = 'none';
+            $('acoesParcelas' + P).style.display = 'none';
+            _lancAtualizarResumo(P);
+            return;
+        }
+        $('totalParcelas' + P + 'Rotulo').textContent = 'Soma das parcelas';
+        const difBox = $('difParcelas' + P + 'Box');
+        const totalInf = Math.round((parseFloat($('valor' + P).value) || 0) * 100);
         const dif = soma - totalInf;
-        totalEl.textContent = _lancBRL(soma / 100);
-        difEl.textContent = dif === 0 ? '✓ fecha com o total' : (dif > 0 ? '+ ' : '− ') + _lancBRL(Math.abs(dif) / 100);
+        difBox.style.display = '';
+        $('difParcelas' + P).textContent = dif === 0 ? '✓ fecha com o total' : (dif > 0 ? '+ ' : '− ') + _lancBRL(Math.abs(dif) / 100);
         difBox.className = dif === 0 ? 'dif-ok' : 'dif-erro';
-        acoes.style.display = dif === 0 && !arr.some(p => p.manualValor) ? 'none' : '';
+        $('acoesParcelas' + P).style.display = dif === 0 && !arr.some(p => p.manualValor) ? 'none' : '';
+        arr.forEach((p, i) => {
+            const el = $('parcExtra' + P + i);
+            if (el) el.textContent = soma ? (Math.round(p.valor * 100) * 100 / soma).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '';
+        });
         _lancAtualizarResumo(P);
     }
 
-    // Chamado quando o usuário edita a data, o valor ou a baixa de uma parcela.
-    // Ao editar um valor, as parcelas NÃO editadas manualmente são recalculadas para
-    // que a soma continue igual ao valor total.
+    // Chamado quando o usuário edita a data, o valor ou a baixa de uma parcela/mês.
+    // Parcelado: ao editar um valor, as parcelas NÃO editadas manualmente são recalculadas
+    // para que a soma continue igual ao valor total. Fixo: cada mês é independente.
     function _editarParcela(prefixo, index, campo, valor) {
         const arr = window['_parcelas' + prefixo + 'Atual'];
         if (!arr || !arr[index]) return;
@@ -14098,21 +14574,25 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             arr[index].data = valor;
             arr[index].manualData = true;
             document.getElementById('parcData' + prefixo + index).classList.add('parc-manual');
+            const dow = _lancDiaSemana(valor), dEl = document.getElementById('parcDow' + prefixo + index);
+            if (dEl) { dEl.textContent = dow.txt; dEl.classList.toggle('fds', dow.fds); dEl.title = dow.fds ? 'Cai no fim de semana' : ''; }
             _lancAtualizarResumo(prefixo);
             return;
         }
         const v = parseFloat(valor);
         arr[index].valor = (isNaN(v) || v < 0) ? 0 : Math.round(v * 100) / 100;
         arr[index].manualValor = true;
-        // redistribui o saldo entre as parcelas não editadas
-        const totalCent = Math.round((parseFloat(document.getElementById('valor' + prefixo).value) || 0) * 100);
-        const fixasCent = arr.filter(p => p.manualValor).reduce((s, p) => s + Math.round(p.valor * 100), 0);
-        const livres = arr.map((p, i) => i).filter(i => !arr[i].manualValor);
-        const restoCent = totalCent - fixasCent;
-        if (livres.length && restoCent >= 0) {
-            const base = Math.floor(restoCent / livres.length);
-            const sobra = restoCent - base * livres.length;
-            livres.forEach((i, k) => { arr[i].valor = (base + (k === livres.length - 1 ? sobra : 0)) / 100; });
+        if (!arr._fixo) {
+            // redistribui o saldo entre as parcelas não editadas
+            const totalCent = Math.round((parseFloat(document.getElementById('valor' + prefixo).value) || 0) * 100);
+            const fixasCent = arr.filter(p => p.manualValor).reduce((s, p) => s + Math.round(p.valor * 100), 0);
+            const livres = arr.map((p, i) => i).filter(i => !arr[i].manualValor);
+            const restoCent = totalCent - fixasCent;
+            if (livres.length && restoCent >= 0) {
+                const base = Math.floor(restoCent / livres.length);
+                const sobra = restoCent - base * livres.length;
+                livres.forEach((i, k) => { arr[i].valor = (base + (k === livres.length - 1 ? sobra : 0)) / 100; });
+            }
         }
         arr.forEach((p, i) => {
             const inp = document.getElementById('parcValor' + prefixo + i);
@@ -14149,37 +14629,83 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         _lancAtualizarTotais(P);
     }
 
+    // Todas as parcelas/meses vencem no mesmo dia (mantém mês e ano de cada uma).
+    function _lancAplicarDia(P) {
+        const arr = window['_parcelas' + P + 'Atual'];
+        if (!arr) return;
+        const dia = parseInt(document.getElementById('parcDia' + P).value, 10);
+        if (!(dia >= 1 && dia <= 31)) { showAlert('Informe um dia entre 1 e 31.', 'alertModal' + P, 'error'); document.getElementById('parcDia' + P).focus(); return; }
+        arr.forEach(p => {
+            const [a, m] = p.data.split('-').map(Number);
+            const ult = new Date(a, m, 0).getDate();
+            p.data = a + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(dia, ult)).padStart(2, '0');
+            p.manualData = false;
+        });
+        // o 1º vencimento acompanha (mesmo mês), sem perder as edições de valor
+        document.getElementById('vencimento' + P).value = arr[0].data;
+        if (arr._fixo) arr._chave = _fixoChave(P); else arr._base = arr[0].data;
+        _renderizarParcelasEditaveis(P, arr);
+    }
+
+    // Datas em sábado/domingo passam para a segunda-feira seguinte.
+    function _lancDiaUtil(P) {
+        const arr = window['_parcelas' + P + 'Atual'];
+        if (!arr) return;
+        let mudou = 0;
+        arr.forEach(p => {
+            const d = new Date(p.data + 'T12:00:00').getDay();
+            if (d === 6 || d === 0) { p.data = _addDias(p.data, d === 6 ? 2 : 1); p.manualData = true; mudou++; }
+        });
+        _renderizarParcelasEditaveis(P, arr);
+        showAlert(mudou ? mudou + ' data(s) movida(s) para segunda-feira.' : 'Nenhuma data cai em fim de semana.', 'alertModal' + P, 'success');
+    }
+
+    function _lancRestaurarDatas(P) {
+        const arr = window['_parcelas' + P + 'Atual'];
+        const base = document.getElementById('vencimento' + P).value;
+        if (!arr || !base) return;
+        const intervalo = document.getElementById('intervalo' + P).value;
+        arr.forEach((p, i) => { p.data = arr._fixo ? addMonths(base, i) : _dataParcela(base, i, intervalo); p.manualData = false; });
+        _renderizarParcelasEditaveis(P, arr);
+    }
+
     // Resumo ao lado do botão Salvar + informações da baixa.
     function _lancAtualizarResumo(P) {
         const el = document.getElementById('resumoSalvar' + P);
         const info = document.getElementById('baixaInfo' + P);
         if (!el) return;
-        const fixo = document.getElementById('custoFixo' + P).checked;
+        const modo = _lancModo(P);
+        const fixo = modo === 'fixo';
         const valor = parseFloat(document.getElementById('valor' + P).value) || 0;
         const baixar = document.getElementById('baixar' + P).checked;
         const arr = window['_parcelas' + P + 'Atual'];
-        const n = fixo ? contarMesesAteVigencia(document.getElementById('vencimento' + P).value, document.getElementById('vigencia' + P).value)
-                       : (parseInt(document.getElementById('parcelas' + P).value, 10) || 1);
+        const n = fixo ? (arr ? arr.length : 0) : (parseInt(document.getElementById('parcelas' + P).value, 10) || 1);
         const verbo = P === 'Pagar' ? 'paga' : 'recebida';
-        let txt = '';
-        if (valor > 0) {
-            if (fixo) txt = n > 0 ? n + ' lançamento(s) fixo(s) de ' + _lancBRL(valor) : 'Informe a vigência';
-            else if (n > 1) txt = n + ' parcelas · total ' + _lancBRL(valor);
-            else txt = '1 lançamento · ' + _lancBRL(valor);
+        let html = '';
+        if (fixo) {
+            const nVig = (window['_vig' + P] || []).length;
+            if (n > 0) {
+                const total = arr.reduce((s, p) => s + Math.round(p.valor * 100), 0) / 100;
+                html = '<b>' + _lancBRL(total) + '</b> ' + n + ' lançamento' + (n === 1 ? '' : 's') + ' fixo' + (n === 1 ? '' : 's') + (nVig > 1 ? ' · ' + nVig + ' vigências' : '');
+            } else if (valor > 0) html = '<span class="res-alerta">Defina o 1º vencimento e a vigência</span>';
+        } else if (valor > 0) {
+            html = '<b>' + _lancBRL(valor) + '</b> ' + (n > 1 ? 'em ' + n + ' parcelas' : '· 1 lançamento');
         }
         let nPagas = 0;
         if (baixar) {
-            if (fixo || n <= 1 || !arr) nPagas = 1;
-            else nPagas = arr.filter(p => p.pago).length;
-            if (txt) txt += ' · ' + nPagas + ' ' + verbo + (nPagas === 1 ? '' : 's') + ' agora';
+            nPagas = (n <= 1 || !arr) ? 1 : arr.filter(p => p.pago).length;
+            if (html) html += ' · <span class="' + (nPagas ? 'res-ok' : 'res-alerta') + '">' + nPagas + ' ' + verbo + (nPagas === 1 ? '' : 's') + ' agora</span>';
         }
-        el.textContent = txt;
+        el.innerHTML = html;
         if (info) {
+            const plural = P === 'Pagar' ? 'pagos' : 'recebidos';
             if (!baixar) info.textContent = '';
-            else if (fixo) info.textContent = 'Será dada baixa apenas no 1º lançamento fixo; os demais ficam pendentes.';
+            else if (fixo && n > 1) info.textContent = nPagas
+                ? 'Baixa em ' + nPagas + ' de ' + n + ' mês(es) — marque/desmarque na tabela de meses acima.'
+                : '⚠️ Marque na tabela de meses acima quais já foram ' + plural + '.';
             else if (n > 1) info.textContent = nPagas
-                ? 'Baixa em ' + nPagas + ' de ' + n + ' parcela(s) — marque/desmarque nas caixas das parcelas acima.'
-                : '⚠️ Marque nas caixas das parcelas acima quais já foram ' + (P === 'Pagar' ? 'pagas.' : 'recebidas.');
+                ? 'Baixa em ' + nPagas + ' de ' + n + ' parcela(s) — marque/desmarque na tabela de parcelas acima.'
+                : '⚠️ Marque na tabela de parcelas acima quais já foram ' + (P === 'Pagar' ? 'pagas.' : 'recebidas.');
             else info.textContent = '';
         }
         const resumoParc = document.getElementById('resumoParcelas' + P);
@@ -14187,76 +14713,52 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
     }
 
     function calcularParcelasGenerico(P) {
-        const valor = parseFloat(document.getElementById('valor' + P).value);
-        const dataBase = document.getElementById('vencimento' + P).value;
-        const preview = document.getElementById('previewParcelas' + P);
-        const lista = document.getElementById('listaParcelas' + P);
-        const titulo = document.getElementById('previewParcelas' + P + 'Titulo');
-        const dica = document.getElementById('dicaParcelas' + P);
-        const totalLinha = document.getElementById('totalParcelas' + P + 'Linha');
-        const fixo = document.getElementById('custoFixo' + P).checked;
-        const cor = P === 'Pagar' ? '#dc3545' : '#28a745';
-        _lancAtualizarRotulos(P);
-
-        if (fixo) {
-            document.getElementById('intervalo' + P + 'Wrap').style.display = 'none';
-            const vigencia = document.getElementById('vigencia' + P).value;
-            const n = contarMesesAteVigencia(dataBase, vigencia);
-            window['_parcelas' + P + 'Atual'] = null;
-            if (!valor || !dataBase || !vigencia || n <= 0) { preview.style.display = 'none'; _lancAtualizarResumo(P); return; }
-            titulo.textContent = '🔁 Lançamentos fixos (' + n + ' meses)';
-            if (dica) dica.textContent = 'Mesmo valor todo mês, no mesmo dia do 1º vencimento.';
-            let html = '';
-            for (let i = 0; i < n; i++) {
-                const dt = new Date(addMonths(dataBase, i) + 'T12:00:00');
-                html += '<div class="parc-card" style="grid-template-columns:auto 1fr auto;">' +
-                    '<span class="parc-num">' + (i + 1) + '/' + n + '</span>' +
-                    '<span style="font-size:12px;">' + dt.toLocaleDateString('pt-BR') + '</span>' +
-                    '<span style="color:' + cor + ';font-weight:700;font-size:12px;">' + _lancBRL(valor) + '</span>' +
-                    '</div>';
-            }
-            lista.innerHTML = html;
-            document.getElementById('totalParcelas' + P).textContent = _lancBRL(valor * n);
-            document.getElementById('difParcelas' + P + 'Box').style.display = 'none';
-            document.getElementById('acoesParcelas' + P).style.display = 'none';
-            if (totalLinha) totalLinha.style.display = '';
-            preview.style.display = 'block';
-            _lancAtualizarResumo(P);
+        const $ = id => document.getElementById(id);
+        if ($('custoFixo' + P).checked) {
+            window['_modo' + P] = 'fixo';
+            _lancAplicarModoUI(P);
+            _calcFixo(P);
             return;
         }
-
-        document.getElementById('difParcelas' + P + 'Box').style.display = '';
-        if (dica) dica.textContent = 'Edite data e valor de cada parcela — o restante é recalculado para fechar o total.';
-        const n = Math.min(120, Math.max(1, parseInt(document.getElementById('parcelas' + P).value, 10) || 1));
-        document.getElementById('intervalo' + P + 'Wrap').style.display = n > 1 ? 'flex' : 'none';
+        if (window['_modo' + P] === 'fixo') window['_modo' + P] = 'unico';
+        const valor = parseFloat($('valor' + P).value);
+        const dataBase = $('vencimento' + P).value;
+        const preview = $('previewParcelas' + P);
+        const n = Math.min(120, Math.max(1, parseInt($('parcelas' + P).value, 10) || 1));
+        if (n > 1) window['_modo' + P] = 'parcelado';
+        _lancAplicarModoUI(P);
+        _lancAtualizarRotulos(P);
+        const intervalo = $('intervalo' + P).value;
+        $('intervalo' + P + 'Wrap').style.display = n > 1 ? 'flex' : 'none';
+        $('ferrDia' + P).style.display = intervalo === 'mensal' ? '' : 'none';
         if (n <= 1) {
             preview.style.display = 'none';
             window['_parcelas' + P + 'Atual'] = null;
             _lancAtualizarResumo(P);
             return;
         }
-        // As caixas das parcelas aparecem assim que houver mais de 1 parcela — mesmo sem
-        // valor ou 1º vencimento ainda preenchidos (sem vencimento, começa pela data de hoje).
+        // A tabela aparece assim que houver mais de 1 parcela — mesmo sem valor ou
+        // 1º vencimento ainda preenchidos (sem vencimento, começa pela data de hoje).
         let base = dataBase;
         if (!base) {
             base = _hojeISO();
-            document.getElementById('vencimento' + P).value = base;
+            $('vencimento' + P).value = base;
         }
-        titulo.textContent = 'Parcelas (' + n + ')';
-        const intervalo = document.getElementById('intervalo' + P).value;
+        $('previewParcelas' + P + 'Titulo').textContent = 'Parcelas (' + n + ')';
+        $('dicaParcelas' + P).textContent = 'Edite data e valor de cada parcela — o restante é recalculado para fechar o total.';
         const anteriores = window['_parcelas' + P + 'Atual'];
         const novo = _gerarParcelasBase(valor > 0 ? valor : 0, base, n, intervalo);
         // mantém marcações de "pago agora" e datas editadas à mão quando só o valor muda
-        if (anteriores) novo.forEach((p, i) => {
+        if (anteriores && !anteriores._fixo) novo.forEach((p, i) => {
             const ant = anteriores[i];
             if (!ant) return;
             p.pago = ant.pago;
-            if (ant.manualData && anteriores.length === n && anteriores[0] && anteriores._base === base && anteriores._intervalo === intervalo) {
+            if (ant.manualData && anteriores.length === n && anteriores._base === base && anteriores._intervalo === intervalo) {
                 p.data = ant.data; p.manualData = true;
             }
         });
         novo._base = base; novo._intervalo = intervalo;
-        if (document.getElementById('baixar' + P).checked && !novo.some(p => p.pago)) novo[0].pago = true;
+        if ($('baixar' + P).checked && !novo.some(p => p.pago)) novo[0].pago = true;
         window['_parcelas' + P + 'Atual'] = novo;
         _renderizarParcelasEditaveis(P, novo);
         preview.style.display = 'block';
@@ -14264,6 +14766,24 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
 
     function calcularParcelasReceber() { calcularParcelasGenerico('Receber'); }
     function calcularParcelasPagar()   { calcularParcelasGenerico('Pagar'); }
+
+    // Ctrl+Enter salva; Enter dentro das tabelas confirma o campo em vez de enviar o formulário.
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const alvo = e.target;
+        const noModal = ['Pagar', 'Receber'].map(P => document.getElementById('modalLancar' + P)).find(m => m && m.classList.contains('active'));
+        if (!noModal) return;
+        if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            const f = noModal.querySelector('form');
+            if (f.requestSubmit) f.requestSubmit(); else f.querySelector('[type="submit"]').click();
+            return;
+        }
+        if (alvo && alvo.tagName === 'INPUT' && alvo.closest('.vig-row, .parc-row, .vig-acoes')) {
+            e.preventDefault();
+            alvo.dispatchEvent(new Event('change'));
+        }
+    });
 
     // Valida e monta a lista de lançamentos a gravar (usada pelos dois "salvar").
     // Retorna null (e mostra o erro dentro do modal) se algo estiver inválido.
@@ -14294,19 +14814,33 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
             if (!tipoPg) return erro('Selecione a forma de ' + nomePg + '.', 'tipo' + P + 'Lanc');
             if (!dataPg) return erro('Informe a data do ' + nomePg + ' — nenhum ' + nomePg + ' é aceito sem data.', 'data' + P + 'Lanc');
         }
+        const marcarPelo = P === 'Pagar' ? 'paga' : 'recebida';
 
-        let n, vigenciaData = null, parcelas = null;
+        let n, parcelas = null, periodos = null;
         if (custoFixo) {
-            const vigencia = document.getElementById('vigencia' + P).value;
-            if (!vigencia) return erro('Informe até quando o lançamento fixo é vigente.', 'vigencia' + P);
-            n = contarMesesAteVigencia(dataBase, vigencia);
-            if (n <= 0) return erro('A vigência deve ser igual ou posterior ao 1º vencimento.', 'vigencia' + P);
-            vigenciaData = vigencia + '-01';
+            _vigGarantir(P);
+            periodos = _vigPeriodos(P);
+            for (const p of periodos) {
+                const nome = periodos.length > 1 ? 'da vigência ' + (p.i + 1) : 'do lançamento fixo';
+                if (!p.fim) return erro('Informe até quando vai ' + (periodos.length > 1 ? 'a vigência ' + (p.i + 1) : 'o lançamento fixo') + ' (campo "Vigente até").');
+                if (p.erro || p.meses <= 0) return erro('O "vigente até" ' + nome + ' (' + _ymFmt(p.fim) + ') é anterior ao início (' + _ymFmt(p.ini) + ').');
+                if (!(p.valor > 0)) return erro('Informe o valor mensal ' + nome + '.', 'vigValor' + P + p.i);
+            }
+            n = periodos.reduce((s, p) => s + p.meses, 0);
+            if (n > 360) return erro('O período total passa de 360 meses (' + n + '). Reduza as vigências.');
+            parcelas = window['_parcelas' + P + 'Atual'];
+            if (!parcelas || !parcelas._fixo || parcelas.length !== n) {
+                _calcFixo(P);
+                parcelas = window['_parcelas' + P + 'Atual'];
+            }
+            if (parcelas.some(p => !p.data)) return erro('Todos os meses precisam de data de vencimento.');
+            if (parcelas.some(p => !(p.valor > 0))) return erro('Todos os meses precisam ter valor maior que zero.');
+            if (baixar && !parcelas.some(p => p.pago)) return erro('Marque ao menos um mês como ' + marcarPelo + ' (ou desligue a baixa).');
         } else {
             n = Math.min(120, Math.max(1, parseInt(document.getElementById('parcelas' + P).value, 10) || 1));
             if (n > 1) {
                 parcelas = window['_parcelas' + P + 'Atual'];
-                if (!parcelas || parcelas.length !== n) {
+                if (!parcelas || parcelas._fixo || parcelas.length !== n) {
                     calcularParcelasGenerico(P);
                     parcelas = window['_parcelas' + P + 'Atual'];
                 }
@@ -14317,24 +14851,27 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
                     return erro('A soma das parcelas (' + _lancBRL(soma / 100) + ') não fecha com o valor total (' + _lancBRL(valorTotal) +
                                 '). Use "Ajustar na última", "Dividir igualmente" ou "Usar soma como total".');
                 }
-                if (baixar && !parcelas.some(p => p.pago)) return erro('Marque ao menos uma parcela como ' + (P === 'Pagar' ? 'paga' : 'recebida') + ' (ou desligue a baixa).');
+                if (baixar && !parcelas.some(p => p.pago)) return erro('Marque ao menos uma parcela como ' + marcarPelo + ' (ou desligue a baixa).');
+            } else {
+                parcelas = null;
             }
         }
 
         const lista = [];
         for (let i = 0; i < n; i++) {
+            const pi = parcelas ? parcelas[i] : null;
             const item = {
-                data_vencimento: parcelas ? parcelas[i].data : addMonths(dataBase, i),
-                valor: custoFixo ? valorTotal : (parcelas ? parcelas[i].valor : Math.round(valorTotal * 100) / 100),
+                data_vencimento: pi ? pi.data : dataBase,
+                valor: pi ? pi.valor : Math.round(valorTotal * 100) / 100,
                 data_competencia: custoFixo ? addMonths(competencia, i) : competencia,
                 parcela_atual: i + 1,
                 total_parcelas: n,
                 sufixo: custoFixo ? ' (Fixo ' + (i + 1) + '/' + n + ')' : (n > 1 ? ' (' + (i + 1) + '/' + n + ')' : ''),
                 custo_fixo: custoFixo,
-                data_vigencia: custoFixo ? vigenciaData : null,
+                data_vigencia: custoFixo ? periodos[pi.vig].fim + '-01' : null,
                 status: 'pendente'
             };
-            const pagaAgora = baixar && (custoFixo ? i === 0 : (parcelas ? !!parcelas[i].pago : true));
+            const pagaAgora = baixar && (pi ? !!pi.pago : true);
             if (pagaAgora) {
                 item.status = P === 'Pagar' ? 'pago' : 'recebido';
                 item[P === 'Pagar' ? 'data_pagamento' : 'data_recebimento'] = dataPg;
