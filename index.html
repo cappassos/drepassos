@@ -3069,6 +3069,181 @@
         html[data-tema="escuro"] .bv-dia { background:#2c313b; }
         html[data-tema="escuro"] .bv-acao { background:#252932; border-color:#3a3f48; color:#c3c8cf; }
 
+
+        /* ===================== Radar — lançamentos faltando ===================== */
+        #rdOverlay { position:fixed; inset:0; z-index:1600; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(12,8,6,.62); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
+        #rdOverlay.ativo { display:flex; animation:rdFundo .25s ease; }
+        @keyframes rdFundo { from { opacity:0; } to { opacity:1; } }
+        @keyframes rdEntra { from { opacity:0; transform:translateY(18px) scale(.98); } to { opacity:1; transform:none; } }
+        .rd-caixa { position:relative; width:min(1120px, 100%); max-height:calc(100vh - 48px); display:flex; flex-direction:column; color:#fff; overflow:hidden; border-radius:22px;
+            border:1px solid rgba(255,176,32,.35); box-shadow:0 0 0 6px rgba(255,59,47,.10), 0 40px 100px rgba(0,0,0,.6); animation:rdEntra .35s cubic-bezier(.2,.8,.2,1);
+            background: radial-gradient(900px 420px at 6% -14%, rgba(255,70,40,.38), transparent 62%),
+                        radial-gradient(700px 380px at 108% 4%, rgba(255,176,32,.20), transparent 60%), #120c0a; }
+        @keyframes rdFaixa { from { background-position:0 0; } to { background-position:51px 0; } }
+        @keyframes rdPulso { 0% { box-shadow:0 0 0 0 rgba(255,59,47,.7); } 70% { box-shadow:0 0 0 24px rgba(255,59,47,0); } 100% { box-shadow:0 0 0 0 rgba(255,59,47,0); } }
+        @keyframes rdBalanca { 0%,100% { transform:rotate(0); } 20% { transform:rotate(-12deg); } 40% { transform:rotate(10deg); } 60% { transform:rotate(-6deg); } 80% { transform:rotate(4deg); } }
+        @keyframes rdCardEntra { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+        @keyframes rdGira { to { transform:rotate(360deg); } }
+        @keyframes rdPisca { 0%,100% { box-shadow:0 0 0 0 rgba(255,59,47,.0); } 50% { box-shadow:0 0 0 4px rgba(255,59,47,.35); } }
+        .rd-faixa { flex-shrink:0; height:12px; background:repeating-linear-gradient(-45deg, #ffb020 0 18px, #1a1210 18px 36px); background-size:51px 51px; animation:rdFaixa 1.2s linear infinite; }
+        .rd-topo { flex-shrink:0; display:flex; align-items:center; gap:22px; padding:20px 28px 6px; position:relative; }
+        .rd-sirene { flex-shrink:0; width:76px; height:76px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%, #ff6b5e, #e3241a 70%); font-size:42px; font-weight:900; color:#fff; animation:rdPulso 1.6s infinite; }
+        .rd-sirene span { display:inline-block; animation:rdBalanca 2.4s ease-in-out infinite; }
+        .rd-tit-wrap { flex:1; min-width:0; }
+        .rd-kicker { font-size:11.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#ffb020; }
+        .rd-titulo { font-size:30px; font-weight:900; letter-spacing:-.6px; line-height:1.1; margin:4px 0 6px; color:#fff; }
+        .rd-titulo span { color:#ffb020; }
+        .rd-sub { font-size:14.5px; color:#d9cec6; line-height:1.45; }
+        .rd-sub b { color:#fff; }
+        .rd-sub .rd-destaque { background:#ffb020; color:#1a1210; font-weight:800; padding:1px 8px; border-radius:6px; white-space:nowrap; }
+        .rd-mesnav { flex-shrink:0; display:flex; align-items:center; gap:4px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:4px; }
+        .rd-mesnav button { width:32px; height:32px; border-radius:50%; border:none; background:transparent; color:#fff; font-size:18px; cursor:pointer; font-family:inherit; }
+        .rd-mesnav button:hover { background:rgba(255,255,255,.12); }
+        .rd-mesnav button:disabled { opacity:.3; cursor:default; background:transparent; }
+        .rd-mesnav-txt { min-width:112px; text-align:center; font-weight:800; font-size:14px; line-height:1.1; }
+        .rd-mesnav-txt small { display:block; font-size:10.5px; font-weight:600; color:#bfb2a8; text-transform:uppercase; letter-spacing:.6px; }
+        .rd-fechar { position:absolute; top:14px; right:16px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.1); color:#fff; font-size:18px; cursor:pointer; }
+        .rd-fechar:hover { background:rgba(255,255,255,.22); }
+        .rd-kpis { flex-shrink:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; padding:10px 28px 4px; }
+        .rd-kpi { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.11); border-radius:14px; padding:12px 16px; min-width:0; }
+        .rd-kpi-rot { font-size:10.5px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; color:#bfb2a8; }
+        .rd-kpi-val { font-size:24px; font-weight:900; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .rd-kpi-sub { font-size:11.5px; color:#a89a90; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .rd-kpi.vermelho { border-color:rgba(255,90,70,.45); background:rgba(255,59,47,.12); } .rd-kpi.vermelho .rd-kpi-val { color:#ff8a7e; }
+        .rd-kpi.amarelo .rd-kpi-val { color:#ffc14d; }
+        .rd-filtros { flex-shrink:0; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 28px 4px; }
+        .rd-filtros-rot { font-size:12px; color:#a89a90; margin-right:2px; }
+        .rd-chip-g { border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:5px 13px; font-size:12.5px; background:transparent; color:#d8cfc8; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; }
+        .rd-chip-g i { width:8px; height:8px; border-radius:50%; background:var(--rd-cor); display:inline-block; }
+        .rd-chip-g.on { background:var(--rd-cor); color:#1a1210; border-color:transparent; font-weight:800; }
+        .rd-chip-g.on i { background:#1a1210; }
+        .rd-corpo { flex:1 1 auto; min-height:0; overflow:auto; padding:4px 28px 22px; }
+        .rd-grupo-tit { display:flex; align-items:center; gap:10px; margin:20px 0 12px; font-size:12.5px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--rd-cor); }
+        .rd-grupo-tit::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--rd-cor), transparent); opacity:.5; }
+        .rd-grupo-tit .rd-grupo-qtd { background:var(--rd-cor); color:#1a1210; border-radius:999px; padding:1px 9px; font-size:11px; }
+        .rd-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+        .rd-card { position:relative; background:#fffaf2; color:#2a1d16; border-radius:16px; padding:15px 16px 13px; border-left:7px solid var(--rd-cor); box-shadow:0 12px 30px rgba(0,0,0,.38); animation:rdCardEntra .4s both; display:flex; flex-direction:column; gap:10px; }
+        .rd-card.aberto { grid-column:1 / -1; }
+        .rd-card.parcial { background:#fbf6ef; }
+        .rd-card-topo { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+        .rd-card-cat { font-size:17px; font-weight:900; letter-spacing:-.2px; line-height:1.2; }
+        .rd-card-grupo { font-size:11px; color:#9a8676; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+        .rd-chip-dia { flex-shrink:0; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#f3ebe2; color:#7a6555; white-space:nowrap; }
+        .rd-chip-dia.urgente { background:#ff3b2f; color:#fff; }
+        .rd-card-msg { font-size:13.5px; line-height:1.45; color:#4a3a2f; }
+        .rd-card-msg b { color:#2a1d16; white-space:nowrap; }
+        .rd-card-msg .rd-falta { white-space:nowrap; }
+        .rd-card-msg .rd-falta { color:#d4271c; font-weight:800; }
+        .rd-card-meio { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; }
+        .rd-spark { display:flex; align-items:flex-end; gap:6px; height:58px; flex:1; max-width:260px; }
+        .rd-spark-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; height:100%; justify-content:flex-end; }
+        .rd-bar { width:100%; max-width:26px; min-height:3px; border-radius:5px 5px 2px 2px; background:var(--rd-cor); opacity:.55; }
+        .rd-bar.ant { opacity:1; }
+        .rd-bar.vazio { opacity:1; background:transparent; border:2px dashed #ff3b2f; height:38px !important; display:grid; place-items:center; color:#ff3b2f; font-weight:900; font-size:13px; }
+        .rd-bar.parc { opacity:1; background:repeating-linear-gradient(-45deg, var(--rd-cor) 0 4px, #fff 4px 7px); border:1px solid var(--rd-cor); }
+        .rd-spark-col small { font-size:9.5px; color:#9a8676; font-weight:700; text-transform:uppercase; }
+        .rd-spark-col small.atual { color:#d4271c; }
+        .rd-card-valor { text-align:right; line-height:1.15; }
+        .rd-card-valor small { display:block; font-size:10.5px; color:#9a8676; font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+        .rd-card-valor strong { display:block; font-size:21px; font-weight:900; font-variant-numeric:tabular-nums; color:#2a1d16; white-space:nowrap; }
+        .rd-card-acoes { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:2px; }
+        .rd-btn-lancar { border:none; border-radius:10px; padding:9px 15px; font-size:13px; font-weight:900; color:#fff; background:linear-gradient(135deg, #ff5a36, #e3241a); cursor:pointer; box-shadow:0 6px 14px rgba(227,36,26,.32); font-family:inherit; }
+        .rd-btn-lancar:hover { filter:brightness(1.07); }
+        .rd-btn-lancar:disabled { opacity:.6; cursor:wait; }
+        .rd-btn-sec { border:1px solid #e6d9cc; background:#fff; color:#5a4636; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+        .rd-btn-sec:hover { border-color:#c9b4a2; }
+        .rd-btn-ghost { border:none; background:transparent; color:#9a8676; font-size:12.5px; font-weight:700; cursor:pointer; padding:8px 6px; font-family:inherit; text-decoration:underline; text-underline-offset:3px; }
+        .rd-btn-ghost:hover { color:#5a4636; }
+        .rd-escolha { border:1.5px dashed #f0c9a8; background:#fff; border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; }
+        .rd-escolha-tit { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#9a8676; padding:2px 0 4px; }
+        .rd-escolha-item { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:10px; padding:7px 4px; border-top:1px solid #f3ebe2; font-size:13px; }
+        .rd-escolha-item:first-of-type { border-top:none; }
+        .rd-escolha-item .rd-e-desc { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#2a1d16; font-weight:700; }
+        .rd-escolha-item .rd-e-desc small { display:block; font-weight:600; color:#9a8676; font-size:11.5px; }
+        .rd-escolha-item .rd-e-val { font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap; }
+        .rd-escolha-item.total { background:#fff4e8; border-radius:8px; border-top:none; margin-top:4px; padding:8px 8px; }
+        .rd-btn-mini { border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; color:#fff; background:#e3241a; cursor:pointer; font-family:inherit; white-space:nowrap; }
+        .rd-btn-mini:hover { filter:brightness(1.08); }
+        .rd-form { border:1.5px dashed #f0c9a8; background:#fff; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+        .rd-form-modo { display:flex; flex-wrap:wrap; gap:6px; }
+        .rd-form-modo button { border:1px solid #e6d9cc; background:#fff; color:#5a4636; border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+        .rd-form-modo button.on { background:#2a1d16; color:#fff; border-color:#2a1d16; }
+        .rd-linhas { display:flex; flex-direction:column; gap:6px; }
+        .rd-linha, .rd-linha-cab { display:grid; grid-template-columns:26px minmax(160px, 2fr) minmax(140px, 1.4fr) 150px 130px; gap:8px; align-items:center; }
+        .rd-linha-cab { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#9a8676; }
+        .rd-linha input[type=text], .rd-linha input[type=date], .rd-linha input[type=number], .rd-linha select,
+        .rd-pago-campos select, .rd-pago-campos input { height:36px; border:1px solid #e3d6ca; border-radius:8px; padding:0 10px; font-size:13px; color:#2a1d16; background:#fff; font-family:inherit; width:100%; min-width:0; }
+        .rd-linha input[type=number] { text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+        .rd-linha input[type=checkbox], .rd-pago input { width:18px; height:18px; accent-color:#e3241a; cursor:pointer; }
+        .rd-linha.off input:not([type=checkbox]), .rd-linha.off select { opacity:.4; }
+        .rd-pago { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#4a3a2f; cursor:pointer; }
+        .rd-pago-campos { display:none; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+        .rd-pago-campos.on { display:grid; }
+        .rd-pago-campos label { font-size:10.5px; font-weight:800; text-transform:uppercase; color:#9a8676; display:flex; flex-direction:column; gap:3px; }
+        .rd-form-rodape { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px solid #f3ebe2; padding-top:10px; }
+        .rd-form-total { font-size:13px; color:#5a4636; }
+        .rd-form-total b { font-size:16px; color:#2a1d16; font-variant-numeric:tabular-nums; }
+        .rd-form-erro { display:none; background:#fdecea; color:#b3261e; border-radius:8px; padding:8px 12px; font-size:12.5px; font-weight:700; }
+        .rd-form-erro.on { display:block; }
+        .rd-secao-btn { margin-top:22px; border:1px dashed rgba(255,255,255,.25); background:transparent; color:#d8cfc8; border-radius:12px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; width:100%; text-align:left; font-family:inherit; }
+        .rd-secao-btn:hover { background:rgba(255,255,255,.04); }
+        .rd-ign-lista { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+        .rd-ign-item { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:5px 6px 5px 12px; font-size:12.5px; color:#d8cfc8; }
+        .rd-ign-item button { border:none; background:rgba(255,255,255,.12); color:#fff; border-radius:999px; padding:3px 10px; font-size:11.5px; cursor:pointer; font-family:inherit; }
+        .rd-vazio { text-align:center; padding:60px 20px; color:#d9cec6; }
+        .rd-vazio b { display:block; font-size:56px; margin-bottom:8px; }
+        .rd-vazio h3 { font-size:22px; color:#fff; margin-bottom:6px; }
+        .rd-carregando { display:flex; align-items:center; justify-content:center; gap:12px; padding:70px 20px; color:#d9cec6; font-size:14px; }
+        .rd-carregando::before { content:''; width:26px; height:26px; border-radius:50%; border:3px solid rgba(255,176,32,.25); border-top-color:#ffb020; animation:rdGira .8s linear infinite; }
+        .rd-rodape { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 28px 16px; border-top:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25); }
+        .rd-rodape-txt { font-size:12px; color:#a89a90; max-width:420px; }
+        .rd-rodape-btns { display:flex; gap:10px; flex-wrap:wrap; }
+        .rd-btn-claro { border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; border-radius:10px; padding:10px 16px; font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+        .rd-btn-claro:hover { background:rgba(255,255,255,.08); }
+        .rd-btn-ok { border:none; background:#ffb020; color:#1a1210; border-radius:10px; padding:10px 20px; font-size:14px; font-weight:900; cursor:pointer; font-family:inherit; box-shadow:0 6px 18px rgba(255,176,32,.3); }
+        .rd-btn-ok:hover { filter:brightness(1.06); }
+        .rd-toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); z-index:1700; background:#1fbf6a; color:#fff; font-weight:800; font-size:14px; padding:12px 20px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.35); animation:rdToast .3s both; max-width:calc(100vw - 32px); text-align:center; }
+        @keyframes rdToast { from { opacity:0; transform:translate(-50%, 12px); } to { opacity:1; transform:translate(-50%, 0); } }
+        /* estado "tudo lançado" */
+        #rdOverlay.rd-ok .rd-sirene { background:radial-gradient(circle at 35% 30%, #4be08f, #17a557 70%); animation:none; }
+        #rdOverlay.rd-ok .rd-sirene span { animation:none; }
+        #rdOverlay.rd-ok .rd-faixa { background:repeating-linear-gradient(-45deg, #1fbf6a 0 18px, #10241a 18px 36px); background-size:51px 51px; animation:none; }
+        #rdOverlay.rd-ok .rd-titulo span, #rdOverlay.rd-ok .rd-kicker { color:#5ee39a; }
+        #rdOverlay.rd-quieto .rd-card { animation:none; }
+        /* botão no cabeçalho do dashboard */
+        .rd-btn-header { display:inline-flex; align-items:center; gap:6px; background:#1a1210; color:#ffb020; border:1px solid #ffb020; border-radius:8px; padding:6px 10px 6px 12px; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+        .rd-btn-header:hover { background:#2a1d16; }
+        .rd-btn-header b { background:#ff3b2f; color:#fff; border-radius:999px; padding:1px 8px; font-size:11.5px; min-width:22px; text-align:center; }
+        .rd-btn-header.tem { animation:rdPisca 2s ease-in-out infinite; }
+        .rd-btn-header.ok b { background:#1fbf6a; }
+        @media (max-width: 900px) {
+            #rdOverlay { padding:8px; }
+            .rd-caixa { max-height:calc(100vh - 16px); overflow-y:auto; -webkit-overflow-scrolling:touch; border-radius:16px; }
+            .rd-corpo { flex:none; overflow:visible; min-height:auto; }
+            .rd-topo { flex-wrap:wrap; padding:16px 16px 4px; gap:12px; }
+            .rd-sirene { width:52px; height:52px; font-size:28px; order:0; }
+            .rd-mesnav { order:1; margin-left:auto; margin-right:44px; }
+            .rd-tit-wrap { order:2; flex-basis:100%; }
+            .rd-titulo { font-size:24px; }
+            .rd-sub { font-size:13.5px; }
+            .rd-rodape { position:sticky; bottom:0; z-index:2; background:#120c0a; padding:10px 16px 14px; }
+            .rd-rodape-txt { display:none; }
+            .rd-rodape-btns button { padding:10px 8px; font-size:13px; }
+            .rd-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); padding:10px 16px 2px; gap:8px; }
+            .rd-kpi-val { font-size:19px; }
+            .rd-filtros, .rd-corpo, .rd-rodape { padding-left:16px; padding-right:16px; }
+            .rd-cards { grid-template-columns:1fr; }
+            .rd-linha-cab { display:none; }
+            .rd-linha { grid-template-columns:26px 1fr 1fr; padding:8px 0; border-bottom:1px solid #f3ebe2; }
+            .rd-linha > :nth-child(2) { grid-column:2 / 4; }
+            .rd-linha > :nth-child(3) { grid-column:2 / 4; }
+            .rd-linha > :nth-child(4) { grid-column:2; }
+            .rd-linha > :nth-child(5) { grid-column:3; }
+            .rd-pago-campos { grid-template-columns:1fr; }
+            .rd-rodape-btns { width:100%; flex-wrap:nowrap; }
+            .rd-rodape-btns button { flex:1; }
+        }
+
         /* ===================== Backup — pasta e horário ===================== */
         .bk-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-bottom:20px; }
         .bk-linha { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
@@ -3785,6 +3960,7 @@
                 <div class="user-info" style="display:flex;align-items:center;gap:8px;">
                     <p id="userGreeting">Bem-vindo!</p>
                     <button class="btn btn-secondary btn-small bv-btn-pendencias" onclick="mostrarBoasVindas(true)" title="Ver pagamentos e recebimentos pendentes">🔔 Pendências</button>
+                    <button class="rd-btn-header" id="rdBtnHeader" onclick="abrirRadarLancamentos()" title="Categorias com lançamento no mês passado e nenhum neste mês">🚨 Faltando <b>…</b></button>
                 </div>
             </div>
 
@@ -7372,6 +7548,7 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         await atualizarDashboard();
         inicializarFiltrosCalendario();
         try { mostrarBoasVindas(false); } catch (e) { console.error('Boas-vindas:', e); }
+        try { if (typeof radarVerificarAoAbrir === 'function') radarVerificarAoAbrir(); } catch (e) { console.error('Aviso de lançamentos faltando:', e); }
         verificarBackupAutomatico();
     }
 
@@ -20312,8 +20489,14 @@ GRANT ALL ON SEQUENCE transferencias_id_seq TO anon;</pre>
         const ov = document.getElementById('bvOverlay');
         if (ov) ov.classList.remove('ativo');
         document.removeEventListener('keydown', _bvEsc_key);
+        // Aviso de lançamentos faltando aguardando a tela de Pendências fechar
+        if (window._rdAbrirAposBV && typeof abrirRadarLancamentos === 'function') {
+            window._rdAbrirAposBV = false;
+            setTimeout(() => abrirRadarLancamentos(true), 250);
+        }
     }
     function _bvAcao(tipo, id) {
+        window._rdAbrirAposBV = false; // não cobre a tela de pagamento; o botão 🚨 continua avisando
         fecharBoasVindas();
         if (tipo === 'pagar') pagarConta(id); else receberConta(id);
     }
@@ -21962,6 +22145,548 @@ GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon;</pre>
     window.vozInterpretarFrase = interpretarFrase;
     window.vozContasCandidatas = contasCandidatas;
 })();
+</script>
+
+<script>
+    // ================================================================
+    // AVISO — LANÇAMENTOS FALTANDO (Desp. Administrativas, Impostos…)
+    // ----------------------------------------------------------------
+    // Compara, categoria por categoria, o mês verificado com o mês
+    // anterior (regime de competência, a mesma regra da DRE: contas a
+    // pagar pela data de competência + lançamentos diretos da DRE).
+    // Se no mês passado houve lançamento numa categoria e no mês
+    // verificado ainda não há, a categoria aparece na tela de aviso,
+    // com a opção de lançar ali mesmo (grava em contas_a_pagar).
+    // Também mostra, à parte, as categorias lançadas a menos que no
+    // mês anterior (algum lançamento do mês passado sem par este mês).
+    // Abre sozinha ao entrar no sistema (depois da tela de Pendências)
+    // enquanto houver categoria faltando; "Lembrar amanhã" adia até o
+    // dia seguinte. O botão "🚨 Faltando" no Dashboard abre a qualquer hora.
+    // ================================================================
+    const RD_NOME = (typeof BV_NOME !== 'undefined' && BV_NOME) ? BV_NOME : 'Adelcio';
+    const RD_GRUPOS_OPC = [
+        { id: 'DESP_ADMIN',      cor: '#ffb020', padrao: true },
+        { id: 'DEDUCOES',        cor: '#ff6b5e', padrao: true },
+        { id: 'IRPJ',            cor: '#c58cff', padrao: true },
+        { id: 'DESP_COMERCIAL',  cor: '#4cc3ff', padrao: false },
+        { id: 'DESP_FINANCEIRA', cor: '#4ee0a4', padrao: false },
+        { id: 'CPV',             cor: '#ff8ad0', padrao: false }
+    ];
+    const RD_LS_GRUPOS = 'cap_radar_grupos';
+    const RD_LS_ADIAR = 'cap_radar_adiar';
+    const RD_LS_IGN = 'cap_radar_ign_';
+    const RD_MESES_ABR = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const RD_MESES_NOME = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+    const _rd = { mes: null, grupos: null, analise: null, cards: [], aberto: null, modo: {}, verParciais: false, verIgnorados: false, carregando: false };
+
+    // ---------- utilitários ----------
+    function _rdEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function _rdBRL(v) { return 'R$ ' + (Math.abs(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function _rdHoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function _rdMesAtual() { return _rdHoje().slice(0, 7); }
+    function _rdAddMes(ym, n) { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1, 12); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+    function _rdMMAAAA(ym) { return ym.slice(5, 7) + '/' + ym.slice(0, 4); }
+    function _rdNomeMes(ym) { return RD_MESES_NOME[parseInt(ym.slice(5, 7), 10) - 1] + ' de ' + ym.slice(0, 4); }
+    function _rdAbrMes(ym) { return RD_MESES_ABR[parseInt(ym.slice(5, 7), 10) - 1]; }
+    function _rdDifMeses(de, ate) { const [a1, m1] = de.split('-').map(Number), [a2, m2] = ate.split('-').map(Number); return (a2 - a1) * 12 + (m2 - m1); }
+    // Soma meses a uma data AAAA-MM-DD mantendo o dia (limitado ao último dia do mês)
+    function _rdMoverData(iso, n) {
+        if (!iso) return '';
+        if (iso.length === 7) iso += '-01';
+        const [a, m, d] = iso.slice(0, 10).split('-').map(Number);
+        const alvo = new Date(a, m - 1 + n, 1, 12);
+        const ult = new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate();
+        return alvo.getFullYear() + '-' + String(alvo.getMonth() + 1).padStart(2, '0') + '-' + String(Math.min(d || 1, ult)).padStart(2, '0');
+    }
+    function _rdNorm(t) {
+        return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .replace(/\((fixo\s*)?\d+\s*\/\s*\d+\)/g, '').replace(/[0-9]/g, '').replace(/[^a-z]+/g, ' ').trim();
+    }
+    // Descrição do mês passado ajustada para o mês novo (tira "(1/3)", troca 11/2026 → 12/2026)
+    function _rdDescNova(desc, ymAnt, ymNovo) {
+        let d = String(desc || '').replace(/\s*\((Fixo\s*)?\d+\s*\/\s*\d+\)\s*$/i, '').trim();
+        const [aA, mA] = ymAnt.split('-'), [aN, mN] = ymNovo.split('-');
+        d = d.split(mA + '/' + aA).join(mN + '/' + aN).split(mA + '/' + aA.slice(2)).join(mN + '/' + aN.slice(2));
+        const nA = RD_MESES_NOME[parseInt(mA, 10) - 1], nN = RD_MESES_NOME[parseInt(mN, 10) - 1];
+        d = d.replace(new RegExp('\\b' + nA + '\\b', 'gi'), nN);
+        return d;
+    }
+    function _rdNomeGrupo(id) {
+        try { if (typeof _nomeGrupoDRE === 'function') return _nomeGrupoDRE(id); } catch (e) {}
+        return (typeof _GRUPOS_DRE_LABELS !== 'undefined' && _GRUPOS_DRE_LABELS[id]) || id;
+    }
+    function _rdCorGrupo(id) { const g = RD_GRUPOS_OPC.find(x => x.id === id); return g ? g.cor : '#ffb020'; }
+    function _rdGruposSel() {
+        if (_rd.grupos) return _rd.grupos;
+        let g = null;
+        try { g = JSON.parse(localStorage.getItem(RD_LS_GRUPOS) || 'null'); } catch (e) {}
+        if (!Array.isArray(g) || !g.length) g = RD_GRUPOS_OPC.filter(x => x.padrao).map(x => x.id);
+        _rd.grupos = g.filter(id => RD_GRUPOS_OPC.some(x => x.id === id));
+        return _rd.grupos;
+    }
+    function _rdIgnorados(ym) { try { return JSON.parse(localStorage.getItem(RD_LS_IGN + ym) || '[]'); } catch (e) { return []; } }
+    function _rdSalvarIgnorados(ym, lista) { try { localStorage.setItem(RD_LS_IGN + ym, JSON.stringify(lista)); } catch (e) {} }
+
+    // ---------- busca e análise ----------
+    async function _rdBuscar(mes) {
+        const ini = _rdAddMes(mes, -5) + '-01';
+        const fim = _rdAddMes(mes, 1) + '-01';
+        const pag = await fetchSupabase('contas_a_pagar', 'GET', null, 'data_competencia=gte.' + ini + '&data_competencia=lt.' + fim);
+        let lanc = null;
+        try { lanc = await fetchSupabase('lancamentos_dre', 'GET'); } catch (e) {}
+        return { pag: pag || [], lanc: lanc || [], ok: pag !== null };
+    }
+
+    function _rdAnalisar(pag, lanc, mes) {
+        const grupos = _rdGruposSel();
+        const ant = _rdAddMes(mes, -1);
+        const meses = []; for (let i = -5; i <= 0; i++) meses.push(_rdAddMes(mes, i));
+        const cats = {};
+        const catsLista = (dadosCache && dadosCache.categorias) || [];
+        const add = (grupo, catId, nome, ym, item) => {
+            const key = grupo + '|' + (catId ? 'c' + catId : 'n' + nome);
+            if (!cats[key]) { cats[key] = { key, grupo, catId, nome, porMes: {} }; meses.forEach(m => cats[key].porMes[m] = { total: 0, itens: [] }); }
+            cats[key].porMes[ym].total += item.valor;
+            cats[key].porMes[ym].itens.push(item);
+        };
+        (pag || []).forEach(c => {
+            const ym = (c.data_competencia || '').slice(0, 7);
+            if (meses.indexOf(ym) < 0) return;
+            const cat = catsLista.find(x => x.id === c.categoria_id);
+            const grupo = (cat && cat.grupo_dre) || 'DESP_ADMIN';
+            if (grupos.indexOf(grupo) < 0) return;
+            add(grupo, c.categoria_id || null, cat ? cat.nome : 'Sem categoria', ym, {
+                fonte: 'pagar', id: c.id, valor: parseFloat(c.valor) || 0, descricao: c.descricao || '',
+                fornecedor_id: c.fornecedor_id || null, subcategoria_id: c.subcategoria_id || null,
+                venc: (c.data_vencimento || '').slice(0, 10), comp: (c.data_competencia || '').slice(0, 10), status: c.status
+            });
+        });
+        (lanc || []).forEach(l => {
+            if (!l.competencia || l.grupo === 'VAR_ESTOQUE') return;
+            const ym = l.competencia.slice(0, 7);
+            if (meses.indexOf(ym) < 0 || grupos.indexOf(l.grupo) < 0) return;
+            const cat = catsLista.find(x => x.id === l.categoria_id);
+            add(l.grupo, l.categoria_id || null, cat ? cat.nome : (l.categoria || 'Lançamentos DRE'), ym, {
+                fonte: 'dre', id: l.id, valor: parseFloat(l.valor) || 0, descricao: l.descricao || '',
+                fornecedor_id: null, subcategoria_id: null, venc: '', comp: l.competencia.slice(0, 10), status: 'dre'
+            });
+        });
+
+        const ign = _rdIgnorados(mes);
+        const hoje = _rdHoje(), mesHoje = hoje.slice(0, 7), diaHoje = parseInt(hoje.slice(8, 10), 10);
+        const casa = (p, c) => (p.fornecedor_id && p.fornecedor_id === c.fornecedor_id) || (_rdNorm(p.descricao) && _rdNorm(p.descricao) === _rdNorm(c.descricao));
+        const faltando = [], parciais = [], ignorados = [];
+        Object.values(cats).forEach(c => {
+            const pv = c.porMes[ant], cr = c.porMes[mes];
+            if (pv.total <= 0.004) return;
+            let tipo = null, itensFalta = [];
+            if (cr.total <= 0.004) { tipo = 'falta'; itensFalta = pv.itens.slice(); }
+            else {
+                const semPar = pv.itens.filter(p => !cr.itens.some(x => casa(p, x)));
+                if (semPar.length && cr.total < pv.total - 0.5) { tipo = 'parcial'; itensFalta = semPar; }
+            }
+            if (!tipo) return;
+            // Dia em que costuma vencer (vencimento do mês passado)
+            const dias = pv.itens.map(i => i.venc).filter(Boolean).map(v => parseInt(v.slice(8, 10), 10)).sort((a, b) => a - b);
+            const dia = dias.length ? dias[0] : null;
+            const urgente = mes < mesHoje || (mes === mesHoje && dia !== null && diaHoje > dia);
+            const reg = Object.assign({}, c, {
+                tipo, itensFalta, ant, mes, dia, urgente,
+                vAnt: pv.total, vAtual: cr.total, qtdAnt: pv.itens.length,
+                vFalta: tipo === 'falta' ? pv.total : Math.max(0, pv.total - cr.total),
+                serie: meses.map(m => ({ ym: m, v: c.porMes[m].total })),
+                podeLancar: !!c.catId
+            });
+            if (ign.indexOf(c.key) >= 0) ignorados.push(reg);
+            else if (tipo === 'falta') faltando.push(reg);
+            else parciais.push(reg);
+        });
+        const ord = (a, b) => (b.urgente - a.urgente) || (b.vFalta - a.vFalta);
+        faltando.sort(ord); parciais.sort(ord);
+        return { mes, ant, meses, faltando, parciais, ignorados };
+    }
+
+    async function _rdCarregar() {
+        _rd.carregando = true;
+        const mes = _rd.mes;
+        const r = await _rdBuscar(mes);
+        _rd.carregando = false;
+        if (mes !== _rd.mes) return null; // usuário trocou de mês enquanto buscava
+        _rd.erro = !r.ok;
+        _rd.analise = _rdAnalisar(r.pag, r.lanc, mes);
+        if (mes === _rdMesAtual()) _rdAtualizarBadge(_rd.analise.faltando.length);
+        return _rd.analise;
+    }
+
+    function _rdAtualizarBadge(n) {
+        const b = document.getElementById('rdBtnHeader');
+        if (!b) return;
+        const bd = b.querySelector('b');
+        if (bd) bd.textContent = n > 0 ? n : '✓';
+        b.classList.toggle('tem', n > 0);
+        b.classList.toggle('ok', n === 0);
+        b.title = n > 0 ? n + ' categoria(s) com lançamento no mês passado e nenhum neste mês' : 'Nenhum lançamento faltando neste mês';
+    }
+
+    // ---------- abrir / fechar ----------
+    async function abrirRadarLancamentos(usarCache) {
+        if (!_rd.mes) _rd.mes = _rdMesAtual();
+        let ov = document.getElementById('rdOverlay');
+        if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'rdOverlay';
+            ov.setAttribute('role', 'dialog');
+            ov.setAttribute('aria-modal', 'true');
+            ov.setAttribute('aria-label', 'Lançamentos faltando');
+            ov.addEventListener('click', e => { if (e.target === ov) fecharRadarLancamentos(); });
+            document.body.appendChild(ov);
+        }
+        ov.classList.add('ativo');
+        document.addEventListener('keydown', _rdTecla);
+        if (usarCache && _rd.analise && _rd.analise.mes === _rd.mes) { _rdRender(); return; }
+        _rdRender(true);
+        await _rdCarregar();
+        _rdRender();
+    }
+    function fecharRadarLancamentos() {
+        const ov = document.getElementById('rdOverlay');
+        if (ov) ov.classList.remove('ativo');
+        document.removeEventListener('keydown', _rdTecla);
+        _rd.aberto = null;
+    }
+    function _rdTecla(e) { if (e.key === 'Escape') fecharRadarLancamentos(); }
+    function _rdLembrarAmanha() {
+        try { localStorage.setItem(RD_LS_ADIAR, _rdHoje()); } catch (e) {}
+        fecharRadarLancamentos();
+    }
+    async function _rdTrocarMes(n) {
+        const novo = _rdAddMes(_rd.mes, n);
+        if (novo > _rdMesAtual()) return;
+        _rd.mes = novo; _rd.aberto = null; _rd.modo = {};
+        _rdRender(true);
+        await _rdCarregar();
+        _rdRender();
+    }
+    async function _rdAlternarGrupo(id) {
+        const g = _rdGruposSel().slice();
+        const i = g.indexOf(id);
+        if (i >= 0) { if (g.length === 1) return; g.splice(i, 1); } else g.push(id);
+        _rd.grupos = RD_GRUPOS_OPC.map(x => x.id).filter(x => g.indexOf(x) >= 0);
+        try { localStorage.setItem(RD_LS_GRUPOS, JSON.stringify(_rd.grupos)); } catch (e) {}
+        _rd.aberto = null;
+        _rdRender(true);
+        await _rdCarregar();
+        _rdRender();
+    }
+    function _rdIgnorar(i) {
+        const c = _rd.cards[i]; if (!c) return;
+        const l = _rdIgnorados(c.mes); if (l.indexOf(c.key) < 0) l.push(c.key);
+        _rdSalvarIgnorados(c.mes, l);
+        _rdReanalisarLocal(c.key, 'ign');
+    }
+    function _rdVoltarAvisar(i) {
+        const c = _rd.cards[i]; if (!c) return;
+        _rdSalvarIgnorados(c.mes, _rdIgnorados(c.mes).filter(k => k !== c.key));
+        _rdReanalisarLocal(c.key, 'volta');
+    }
+    // Move a categoria entre as listas sem buscar de novo no banco
+    function _rdReanalisarLocal(key, acao) {
+        const a = _rd.analise; if (!a) return;
+        const tira = lista => { const i = lista.findIndex(x => x.key === key); return i >= 0 ? lista.splice(i, 1)[0] : null; };
+        if (acao === 'ign') { const r = tira(a.faltando) || tira(a.parciais); if (r) a.ignorados.push(r); }
+        else { const r = tira(a.ignorados); if (r) (r.tipo === 'falta' ? a.faltando : a.parciais).push(r); }
+        const ord = (x, y) => (y.urgente - x.urgente) || (y.vFalta - x.vFalta);
+        a.faltando.sort(ord); a.parciais.sort(ord);
+        if (a.mes === _rdMesAtual()) _rdAtualizarBadge(a.faltando.length);
+        if (_rd.aberto === key) _rd.aberto = null;
+        _rdRender();
+    }
+    function _rdVerNoDRE() {
+        const ano = _rd.mes.slice(0, 4);
+        fecharRadarLancamentos();
+        if (typeof fecharBoasVindas === 'function') { try { fecharBoasVindas(); } catch (e) {} }
+        showPage('dre', null);
+        setTimeout(() => {
+            const sel = document.getElementById('filtroAnoDRE');
+            if (sel) {
+                if (![...sel.options].some(o => o.value === ano)) { const o = document.createElement('option'); o.value = ano; o.textContent = ano; sel.appendChild(o); }
+                sel.value = ano;
+                const m = document.getElementById('filtroMesDRE'); if (m) m.value = '';
+                try { carregarDRE(); } catch (e) {}
+            }
+        }, 60);
+    }
+    function _rdVerCategorias() {
+        fecharRadarLancamentos();
+        showPage('categorias', null);
+    }
+
+    // ---------- desenho ----------
+    function _rdRender(carregando) {
+        const ov = document.getElementById('rdOverlay');
+        if (!ov) return;
+        const mes = _rd.mes, ant = _rdAddMes(mes, -1);
+        const a = (!carregando && _rd.analise && _rd.analise.mes === mes) ? _rd.analise : null;
+        const grupos = _rdGruposSel();
+        const nomesGrupos = grupos.map(g => g === 'DEDUCOES' ? 'Impostos' : _rdNomeGrupo(g));
+        const listaGrupos = nomesGrupos.length > 1 ? nomesGrupos.slice(0, -1).join(', ') + ' e ' + nomesGrupos.slice(-1) : nomesGrupos[0];
+        const nFalta = a ? a.faltando.length : 0;
+        const ok = a && nFalta === 0;
+        ov.classList.toggle('rd-ok', !!ok);
+
+        const titulo = !a ? _rdEsc(RD_NOME) + ', <span>estou conferindo seus lançamentos…</span>'
+            : ok ? _rdEsc(RD_NOME) + ', <span>está tudo lançado!</span>'
+            : _rdEsc(RD_NOME) + ', <span>estão faltando alguns lançamentos!</span>';
+        const sub = !a ? 'Comparando ' + _rdMMAAAA(mes) + ' com ' + _rdMMAAAA(ant) + '…'
+            : ok ? 'Todas as categorias de <b>' + _rdEsc(listaGrupos) + '</b> que tiveram lançamento em <b>' + _rdMMAAAA(ant) + '</b> já aparecem em <b>' + _rdMMAAAA(mes) + '</b>.'
+            : '<span class="rd-destaque">Verifique a categoria ou no DRE.</span> Encontrei <b>' + nFalta + ' categoria' + (nFalta > 1 ? 's' : '') +
+              '</b> de ' + _rdEsc(listaGrupos) + ' que tiveram lançamento em <b>' + _rdMMAAAA(ant) + '</b> e ainda não aparecem em <b>' + _rdMMAAAA(mes) + '</b>.';
+
+        const kpi = (rot, val, subt, cls) => '<div class="rd-kpi ' + (cls || '') + '"><div class="rd-kpi-rot">' + rot + '</div><div class="rd-kpi-val">' + val + '</div><div class="rd-kpi-sub">' + subt + '</div></div>';
+        let kpis = '';
+        if (a) {
+            const tFalta = a.faltando.reduce((s, c) => s + c.vAnt, 0);
+            const urg = a.faltando.filter(c => c.urgente).length;
+            const tParc = a.parciais.reduce((s, c) => s + c.vFalta, 0);
+            kpis = kpi('Categorias sem lançamento', nFalta, 'em ' + _rdMMAAAA(mes), nFalta ? 'vermelho' : '') +
+                   kpi('Valor pago no mês passado', _rdBRL(tFalta), 'nessas categorias, em ' + _rdMMAAAA(ant), nFalta ? 'amarelo' : '') +
+                   kpi('Já passou do dia', urg, urg ? 'do vencimento do mês passado' : 'nenhuma atrasada', urg ? 'vermelho' : '') +
+                   kpi('Lançadas a menos', a.parciais.length, a.parciais.length ? 'faltam ' + _rdBRL(tParc) : 'nenhuma', a.parciais.length ? 'amarelo' : '');
+        }
+
+        const chips = RD_GRUPOS_OPC.map(g => '<button class="rd-chip-g' + (grupos.indexOf(g.id) >= 0 ? ' on' : '') + '" style="--rd-cor:' + g.cor + '" onclick="_rdAlternarGrupo(\'' + g.id + '\')"><i></i>' +
+            _rdEsc(g.id === 'DEDUCOES' ? 'Impostos (Deduções)' : _rdNomeGrupo(g.id)) + '</button>').join('');
+
+        _rd.cards = [];
+        const assinatura = mes + '|' + grupos.join(',');
+        ov.classList.toggle('rd-quieto', !!a && _rd._animou === assinatura);
+        if (a) _rd._animou = assinatura;
+        let corpo;
+        if (!a) corpo = '<div class="rd-carregando">Verificando os lançamentos de ' + _rdNomeMes(mes) + '…</div>';
+        else {
+            corpo = '';
+            if (_rd.erro) corpo += '<div class="rd-form-erro on" style="margin-top:14px;">Não consegui consultar o banco agora. Confira a internet e tente de novo.</div>';
+            if (ok && !_rd.erro) corpo += '<div class="rd-vazio"><b>✅</b><h3>Nenhuma categoria faltando em ' + _rdNomeMes(mes) + '</h3>Tudo o que foi lançado em ' + _rdMMAAAA(ant) + ' já tem lançamento em ' + _rdMMAAAA(mes) + '.</div>';
+            grupos.forEach(g => {
+                const doGrupo = a.faltando.filter(c => c.grupo === g);
+                if (!doGrupo.length) return;
+                corpo += '<div class="rd-grupo-tit" style="--rd-cor:' + _rdCorGrupo(g) + '">' + _rdEsc(g === 'DEDUCOES' ? 'Impostos — ' + _rdNomeGrupo(g) : _rdNomeGrupo(g)) +
+                         ' <span class="rd-grupo-qtd">' + doGrupo.length + '</span></div><div class="rd-cards">' + doGrupo.map(_rdCard).join('') + '</div>';
+            });
+            if (a.parciais.length) {
+                corpo += '<button class="rd-secao-btn" onclick="_rd.verParciais=!_rd.verParciais;_rdRender()">' + (_rd.verParciais ? '▾' : '▸') +
+                         ' Lançadas a menos que no mês passado (' + a.parciais.length + ') — algum lançamento de ' + _rdMMAAAA(ant) + ' não tem par em ' + _rdMMAAAA(mes) + '</button>';
+                if (_rd.verParciais) corpo += '<div class="rd-cards" style="margin-top:12px;">' + a.parciais.map(_rdCard).join('') + '</div>';
+            }
+            if (a.ignorados.length) {
+                corpo += '<button class="rd-secao-btn" onclick="_rd.verIgnorados=!_rd.verIgnorados;_rdRender()">' + (_rd.verIgnorados ? '▾' : '▸') +
+                         ' Marcadas como "não teve este mês" (' + a.ignorados.length + ')</button>';
+                if (_rd.verIgnorados) corpo += '<div class="rd-ign-lista">' + a.ignorados.map(c => {
+                    const i = _rd.cards.push(c) - 1;
+                    return '<span class="rd-ign-item">' + _rdEsc(c.nome) + ' · ' + _rdBRL(c.vAnt) + '<button onclick="_rdVoltarAvisar(' + i + ')">Voltar a avisar</button></span>';
+                }).join('') + '</div>';
+            }
+        }
+
+        const podeAvancar = _rdAddMes(mes, 1) <= _rdMesAtual();
+        ov.innerHTML = '<div class="rd-caixa">' +
+            '<div class="rd-faixa"></div>' +
+            '<div class="rd-topo">' +
+              '<div class="rd-sirene"><span>' + (ok ? '✓' : '!') + '</span></div>' +
+              '<div class="rd-tit-wrap">' +
+                '<div class="rd-kicker">⚠ Aviso de lançamentos · regime de competência</div>' +
+                '<h2 class="rd-titulo">' + titulo + '</h2>' +
+                '<p class="rd-sub">' + sub + '</p>' +
+              '</div>' +
+              '<div class="rd-mesnav" title="Mês verificado">' +
+                '<button onclick="_rdTrocarMes(-1)" title="Mês anterior">‹</button>' +
+                '<div class="rd-mesnav-txt"><small>Verificando</small>' + _rdAbrMes(mes) + '/' + mes.slice(0, 4) + '</div>' +
+                '<button onclick="_rdTrocarMes(1)" title="Próximo mês"' + (podeAvancar ? '' : ' disabled') + '>›</button>' +
+              '</div>' +
+              '<button class="rd-fechar" onclick="fecharRadarLancamentos()" title="Fechar (Esc)">✕</button>' +
+            '</div>' +
+            (kpis ? '<div class="rd-kpis">' + kpis + '</div>' : '') +
+            '<div class="rd-filtros"><span class="rd-filtros-rot">Conferir:</span>' + chips + '</div>' +
+            '<div class="rd-corpo">' + corpo + '</div>' +
+            '<div class="rd-rodape">' +
+              '<span class="rd-rodape-txt">Comparo cada categoria com o mês anterior pela data de competência, igual à DRE. Se a despesa realmente não existiu neste mês, use "Não teve este mês".</span>' +
+              '<div class="rd-rodape-btns">' +
+                '<button class="rd-btn-claro" onclick="_rdLembrarAmanha()">⏰ Lembrar amanhã</button>' +
+                '<button class="rd-btn-claro" onclick="_rdVerNoDRE()">📊 Abrir DRE</button>' +
+                '<button class="rd-btn-ok" onclick="fecharRadarLancamentos()">' + (ok ? 'Fechar' : 'Entendi, vou verificar →') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '</div>';
+    }
+
+    function _rdCard(c) {
+        const i = _rd.cards.push(c) - 1;
+        const cor = _rdCorGrupo(c.grupo);
+        const aberto = _rd.aberto === c.key;
+        const max = Math.max(...c.serie.map(s => s.v), 0.01);
+        const spark = c.serie.map(s => {
+            const atual = s.ym === c.mes, antM = s.ym === c.ant;
+            let bar;
+            if (atual && s.v <= 0.004) bar = '<div class="rd-bar vazio" title="' + _rdMMAAAA(s.ym) + ': nada lançado">?</div>';
+            else bar = '<div class="rd-bar' + (antM ? ' ant' : '') + (atual ? ' parc' : '') + '" style="height:' + Math.max(4, Math.round(s.v / max * 100)) + '%" title="' + _rdMMAAAA(s.ym) + ': ' + _rdBRL(s.v) + '"></div>';
+            return '<div class="rd-spark-col">' + bar + '<small' + (atual ? ' class="atual"' : '') + '>' + _rdAbrMes(s.ym) + '</small></div>';
+        }).join('');
+        let chipDia = '';
+        if (c.dia) chipDia = c.urgente ? '<span class="rd-chip-dia urgente">⏰ Passou do dia ' + String(c.dia).padStart(2, '0') + '</span>'
+                                       : '<span class="rd-chip-dia">📅 Vence ~dia ' + String(c.dia).padStart(2, '0') + '</span>';
+        else if (c.urgente) chipDia = '<span class="rd-chip-dia urgente">⏰ Mês já fechou</span>';
+        const msg = c.tipo === 'falta'
+            ? 'Mês passado você pagou <b>' + _rdBRL(c.vAnt) + '</b> no mês <b>' + _rdMMAAAA(c.ant) + '</b> e ainda não encontrei esse lançamento em <b>' + _rdMMAAAA(c.mes) + '</b>.'
+            : 'Mês passado você pagou <b>' + _rdBRL(c.vAnt) + '</b> no mês <b>' + _rdMMAAAA(c.ant) + '</b>; em <b>' + _rdMMAAAA(c.mes) + '</b> encontrei só <b>' + _rdBRL(c.vAtual) +
+              '</b>. <span class="rd-falta">Faltam ' + _rdBRL(c.vFalta) + '</span> (' + c.itensFalta.length + ' lançamento' + (c.itensFalta.length > 1 ? 's' : '') + ' sem par).';
+        const acoes = c.podeLancar
+            ? '<button class="rd-btn-lancar" onclick="_rdBotaoLancar(' + i + ')">' + (aberto ? '✕ Fechar' : (c.tipo === 'falta' ? '⚡ Lançar agora' : '⚡ Lançar o que falta')) + '</button>'
+            : '<span style="font-size:12px;color:#9a8676;">Lançado direto na DRE — ajuste por lá.</span>';
+        return '<article class="rd-card' + (aberto ? ' aberto' : '') + (c.tipo === 'parcial' ? ' parcial' : '') + '" style="--rd-cor:' + cor + ';animation-delay:' + Math.min(i * 40, 400) + 'ms" id="rdCard' + i + '">' +
+            '<div class="rd-card-topo"><div><div class="rd-card-cat">' + _rdEsc(c.nome) + '</div>' + (c.tipo === 'parcial' ? '<div class="rd-card-grupo">' + _rdEsc(_rdNomeGrupo(c.grupo)) + '</div>' : '') + '</div>' + chipDia + '</div>' +
+            '<div class="rd-card-msg">' + msg + '</div>' +
+            '<div class="rd-card-meio"><div class="rd-spark">' + spark + '</div>' +
+              '<div class="rd-card-valor"><small>' + _rdMMAAAA(c.ant) + '</small><strong>' + _rdBRL(c.vAnt) + '</strong><small>' + c.qtdAnt + ' lançamento' + (c.qtdAnt > 1 ? 's' : '') + '</small></div></div>' +
+            '<div class="rd-card-acoes">' + acoes +
+              '<button class="rd-btn-sec" onclick="_rdVerNoDRE()">Ver no DRE</button>' +
+              '<button class="rd-btn-ghost" onclick="_rdIgnorar(' + i + ')" title="Esta despesa não existiu em ' + _rdMMAAAA(c.mes) + ' — parar de avisar neste mês">Não teve este mês</button>' +
+            '</div>' +
+            (aberto ? _rdEscolhaHTML(c, i) : '') +
+            '</article>';
+    }
+
+    // ---------- lançar: abre a tela normal de "Lançar Contas a Pagar" já preenchida ----------
+    // Um lançamento no mês passado → abre direto. Vários → mostra a lista no
+    // cartão para escolher qual repetir (ou o total). Ao fechar o formulário
+    // (salvando ou cancelando), o aviso volta atualizado.
+    function _rdBotaoLancar(i) {
+        const c = _rd.cards[i]; if (!c) return;
+        if (c.itensFalta.length <= 1) { _rdLancarItem(i, 0); return; }
+        _rd.aberto = _rd.aberto === c.key ? null : c.key;
+        _rdRender();
+        const el = document.querySelector('#rdOverlay .rd-card.aberto');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function _rdPrefill(c, idx) {
+        const delta = _rdDifMeses(c.ant, c.mes);
+        const itens = c.itensFalta;
+        if (idx >= 0 && itens[idx]) {
+            const it = itens[idx];
+            return {
+                desc: _rdDescNova(it.descricao || c.nome, c.ant, c.mes) || c.nome,
+                forn: it.fornecedor_id || '', sub: it.subcategoria_id || '',
+                venc: it.venc ? _rdMoverData(it.venc, delta) : c.mes + '-' + String(c.dia || 10).padStart(2, '0'),
+                comp: it.comp ? _rdMoverData(it.comp, delta) : c.mes + '-01',
+                valor: Math.round(it.valor * 100) / 100
+            };
+        }
+        // total do que falta, com o fornecedor mais comum
+        const conta = {}; itens.forEach(it => { if (it.fornecedor_id) conta[it.fornecedor_id] = (conta[it.fornecedor_id] || 0) + 1; });
+        const forn = Object.keys(conta).sort((x, y) => conta[y] - conta[x])[0] || '';
+        const p = itens.find(it => it.venc) || itens[0] || {};
+        return {
+            desc: c.nome + ' ' + _rdMMAAAA(c.mes), forn: forn, sub: '',
+            venc: p.venc ? _rdMoverData(p.venc, delta) : c.mes + '-10',
+            comp: p.comp ? _rdMoverData(p.comp, delta) : c.mes + '-01',
+            valor: Math.round(c.vFalta * 100) / 100
+        };
+    }
+
+    function _rdEscolhaHTML(c, i) {
+        const forns = (dadosCache && dadosCache.fornecedores) || [];
+        const nomeF = id => (forns.find(f => f.id === id) || {}).nome || '';
+        const linhas = c.itensFalta.map((it, k) => {
+            const venc = it.venc ? 'venceu ' + it.venc.slice(8, 10) + '/' + it.venc.slice(5, 7) : 'lançado na DRE';
+            const sub = [nomeF(it.fornecedor_id), venc].filter(Boolean).join(' · ');
+            return '<div class="rd-escolha-item"><div class="rd-e-desc">' + _rdEsc(it.descricao || c.nome) + '<small>' + _rdEsc(sub) + '</small></div>' +
+                   '<span class="rd-e-val">' + _rdBRL(it.valor) + '</span>' +
+                   '<button class="rd-btn-mini" onclick="_rdLancarItem(' + i + ',' + k + ')">Lançar</button></div>';
+        }).join('');
+        return '<div class="rd-escolha"><div class="rd-escolha-tit">' + c.itensFalta.length + ' lançamentos de ' + _rdMMAAAA(c.ant) + ' sem par em ' + _rdMMAAAA(c.mes) + ' — escolha qual lançar</div>' +
+            linhas +
+            '<div class="rd-escolha-item total"><div class="rd-e-desc">Um lançamento só com o total<small>' + _rdEsc(c.nome) + ' ' + _rdMMAAAA(c.mes) + '</small></div>' +
+            '<span class="rd-e-val">' + _rdBRL(c.vFalta) + '</span><button class="rd-btn-mini" onclick="_rdLancarItem(' + i + ',-1)">Lançar total</button></div>' +
+            '</div>';
+    }
+
+    function _rdLancarItem(i, idx) {
+        const c = _rd.cards[i]; if (!c || !c.catId) return;
+        if (typeof openModalLancarPagar !== 'function' || !document.getElementById('modalLancarPagar')) return;
+        const p = _rdPrefill(c, idx);
+        // esconde o aviso enquanto a tela normal de lançamento está aberta
+        const ov = document.getElementById('rdOverlay');
+        if (ov) ov.classList.remove('ativo');
+        document.removeEventListener('keydown', _rdTecla);
+        _rd.voltarAposModal = true;
+        _rdObservarModal();
+
+        openModalLancarPagar();
+        const $ = id => document.getElementById(id);
+        const set = (id, v, ev) => { const el = $(id); if (!el) return; el.value = v; if (ev) el.dispatchEvent(new Event(ev, { bubbles: true })); };
+        // categoria (combo pesquisável + select escondido)
+        const selCat = $('categoriaPagar');
+        if (selCat && ![...selCat.options].some(o => o.value === String(c.catId))) {
+            const o = document.createElement('option'); o.value = c.catId; o.textContent = c.nome; selCat.appendChild(o);
+        }
+        if (typeof _comboSelecionar === 'function') _comboSelecionar('categoriaPagar', String(c.catId), c.nome);
+        else set('categoriaPagar', String(c.catId), 'change');
+        if (typeof _comboSincronizarTexto === 'function') _comboSincronizarTexto('categoriaPagar');
+        if (p.sub) set('subcategoriaPagar', String(p.sub));
+        if (p.forn) set('fornecedorPagar', String(p.forn), 'change');
+        set('descricaoPagar', p.desc);
+        set('competenciaPagar', p.comp, 'change');
+        set('vencimentoPagar', p.venc, 'input');
+        set('valorPagar', p.valor.toFixed(2), 'input');
+        try { if (typeof _lancAtualizarResumo === 'function') _lancAtualizarResumo('Pagar'); } catch (e) {}
+        // aviso no topo do formulário
+        const al = $('alertModalPagar');
+        if (al && typeof showAlert === 'function') {
+            showAlert('🚨 Preenchido com base em ' + _rdMMAAAA(c.ant) + ' (' + _rdBRL(idx >= 0 && c.itensFalta[idx] ? c.itensFalta[idx].valor : c.vFalta) + '). Confira os dados e salve.', 'alertModalPagar', 'info');
+        }
+        setTimeout(() => { const v = $('valorPagar'); if (v) { v.focus(); v.select && v.select(); } }, 120);
+    }
+
+    // Quando o formulário normal fecha (salvou ou cancelou), o aviso volta atualizado
+    let _rdObs = null;
+    function _rdObservarModal() {
+        if (_rdObs) return;
+        const m = document.getElementById('modalLancarPagar');
+        if (!m || typeof MutationObserver === 'undefined') return;
+        _rdObs = new MutationObserver(() => {
+            if (!_rd.voltarAposModal || m.classList.contains('active')) return;
+            _rd.voltarAposModal = false;
+            _rd.aberto = null;
+            setTimeout(() => abrirRadarLancamentos(false), 300);
+        });
+        _rdObs.observe(m, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    function _rdToast(txt) {
+        const t = document.createElement('div');
+        t.className = 'rd-toast'; t.textContent = txt;
+        document.body.appendChild(t);
+        setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; }, 3200);
+        setTimeout(() => t.remove(), 3700);
+    }
+
+    // ---------- abertura automática ao entrar ----------
+    // Chamado depois da tela de Pendências. Se ela estiver aberta, o aviso
+    // abre assim que ela for fechada.
+    async function radarVerificarAoAbrir() {
+        try {
+            _rd.mes = _rdMesAtual();
+            await _rdCarregar();
+            const a = _rd.analise;
+            if (!a || !a.faltando.length) return;
+            let adiado = null; try { adiado = localStorage.getItem(RD_LS_ADIAR); } catch (e) {}
+            if (adiado === _rdHoje()) return;
+            const bv = document.getElementById('bvOverlay');
+            if (bv && bv.classList.contains('ativo')) window._rdAbrirAposBV = true;
+            else abrirRadarLancamentos(true);
+        } catch (e) { console.error('Aviso de lançamentos faltando:', e); }
+    }
 </script>
 
 </body>
